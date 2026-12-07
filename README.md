@@ -6,7 +6,24 @@ The [assignment notebook](assignment/kazus_8_landscape_human_impact_map.ipynb) p
 
 The [study results](docs/study_results/) contain the published metrics and figures from the completed run. Start with the [deep CNN](docs/study_results/plots/deep_cnn_architecture.png), [YOLO-inspired CNN](docs/study_results/plots/yolo_cnn_architecture.png), [vision transformer](docs/study_results/plots/vit_architecture.png), and [RBF SVM](docs/study_results/plots/svm_architecture.png) architecture graphics.
 
-The [model bundle](docs/study_results/landscape_human_impact_map.zip) includes the validated TensorFlow.js graph and feature preprocessor. The frontend currently sends RGB tensors with three channels. Integrating the selected model requires applying the bundled preprocessor to generate nine channels per tile.
+The [model bundle](docs/study_results/landscape_human_impact_map.zip) includes the validated TensorFlow.js graph and feature preprocessor. The FastAPI server uses the saved Keras checkpoint and computes the nine-channel input from RGB tiles.
+
+## Run the map with FastAPI
+
+Use the existing training environment or create a Python 3.12 virtual environment. Install the server requirements first. For CPU-only inference, install the CPU version of PyTorch if the environment does not already have the CUDA build.
+
+```powershell
+uv venv --python 3.12   # Skip when .venv already exists.
+uv pip install --python .venv/Scripts/python.exe -r requirements-server.txt
+uv pip install --python .venv/Scripts/python.exe "torch==2.8.0+cpu" --index https://download.pytorch.org/whl/cpu
+.venv/Scripts/python.exe -m uvicorn kazus8.server:app --host 127.0.0.1 --port 8000
+```
+
+In the existing CUDA training environment, skip the CPU PyTorch installation. Open `http://127.0.0.1:8000/`, choose Deep CNN, YOLO-inspired CNN, ViT, or RBF SVM, upload an image, and click **Класифицирай**. The browser tiles the image and sends RGB batches to FastAPI. The server applies the recorded preprocessing and loads the chosen model on first use. The fitted SVM returns class labels and the confidence display is disabled for that model.
+
+The API schema is available at `http://127.0.0.1:8000/docs`. `GET /api/models` lists the available model IDs. `POST /api/predict/{model}` accepts up to 64 packed 64×64 RGB uint8 tiles as `application/octet-stream` and returns predictions in request order. `GET /api/self-test/{model}` compares the current predictions with the saved validation outputs. The published deep CNN bundle and `deployment/inference_assets.zip` provide the trained weights and self-test fixtures.
+
+To repackage the comparison checkpoints after a full study run, run `.venv/Scripts/python.exe -m kazus8.server_assets` from the repository root.
 
 ## Windows setup
 

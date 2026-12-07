@@ -325,6 +325,17 @@ code {
   font-size: 14px;
   cursor: pointer;
 }
+.model-choice { display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.model-choice[hidden] { display: none; }
+.model-choice select {
+  width: 100%;
+  padding: 8px 10px;
+  color: var(--ink);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+}
 .switch input {
   width: 17px;
   height: 17px;
@@ -584,6 +595,7 @@ code {
 /* ---------- About ---------- */
 
 #about { margin-top: 20px; }
+#about, #model-study { scroll-margin-top: 110px; }
 
 .about-grid {
   display: grid;
@@ -591,16 +603,34 @@ code {
   gap: 26px;
 }
 
-.arch {
-  margin: 0;
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  background: #fcfdfb;
-  padding: 14px;
+.panel .study-showcase > h3 { margin: 23px 0 8px; font-size: 20px; }
+.panel .study-showcase > h3:first-child { margin-top: 0; }
+.study-showcase > p { max-width: 70ch; margin: 0 0 14px; color: var(--ink-soft); }
+.study-ranking { font-variant-numeric: tabular-nums; }
+.study-ranking caption { text-align: left; color: var(--ink-soft); margin-bottom: 6px; }
+.study-ranking tbody th {
+  background: transparent;
+  color: var(--ink);
+  font-size: inherit;
+  font-weight: 600;
+  text-transform: none;
 }
-.arch img { display: block; width: 100%; border-radius: 8px; }
-.arch figcaption { margin-top: 9px; font-size: 12px; color: var(--ink-soft); }
-.arch .fallback { font-size: 13px; color: var(--ink-soft); }
+.study-ranking tbody tr:first-child { background: var(--surface-soft); }
+.study-ranking td, .study-ranking thead th:not(:first-child) { text-align: right; white-space: nowrap; }
+.study-disclosure { border-bottom: 1px solid var(--line); }
+.study-disclosure summary { cursor: pointer; padding: 9px 0; font-weight: 650; }
+.study-disclosure summary:hover { color: var(--green-dark); }
+.study-figure { margin: 2px 0 15px; }
+.study-plot { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+.study-plot img { display: block; width: 100%; min-width: 740px; height: auto; }
+.study-disclosure[name="study-architectures"] .study-plot img { min-width: 1050px; }
+.study-figure figcaption { margin-top: 7px; color: var(--ink-soft); font-size: 13px; }
+.study-figure figcaption a { display: inline-block; }
+.study-disclosure summary:focus-visible, .study-plot:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+.study-app-details { margin-top: 26px; }
 
 .plain-list { margin: 0; padding-left: 20px; color: var(--ink-soft); }
 .plain-list li + li { margin-top: 6px; }

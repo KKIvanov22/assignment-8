@@ -1,4 +1,4 @@
-import { ImpactModel } from './model.js';
+import { ServerImpactModel } from './server-model.js';
 
 const MAX_TILES = 6000;
 const BATCH_SIZE = 64;
@@ -8,6 +8,8 @@ const $ = (id) => document.getElementById(id);
 
 const els = {
   modelStatus: $('modelStatus'),
+  modelChoice: $('modelChoice'),
+  modelSelect: $('modelSelect'),
   dropzone: $('dropzone'),
   fileInput: $('fileInput'),
   fileInfo: $('fileInfo'),
@@ -40,7 +42,7 @@ const els = {
   toast: $('toast'),
 };
 
-const runner = new ImpactModel('model/');
+const runner = new ServerImpactModel('model/');
 
 const state = {
   file: null,
@@ -74,11 +76,15 @@ async function init() {
   }
 
   setStatus(runner.mode);
+  if (runner.mode === 'server') {
+    els.modelSelect.replaceChildren(...runner.models.map((model) => new Option(model.name, model.id)));
+    els.modelSelect.value = runner.activeModel.id;
+    els.modelChoice.hidden = false;
+  }
   renderModelFacts();
   buildLegend();
   updateThresholdText();
-  els.selfTestBtn.disabled = !runner.hasTestExamples;
-  els.classifyBtn.disabled = !(state.source && runner.ready);
+  setBusy(false);
 
   if (runner.mode === 'demo') {
     console.info('Демо режим:', runner.modelError || runner.preprocessingError);
@@ -138,6 +144,16 @@ function bindEvents() {
 
   els.classifyBtn.addEventListener('click', classify);
   els.resetBtn.addEventListener('click', reset);
+  els.modelSelect.addEventListener('change', () => {
+    if (state.busy || runner.mode !== 'server') return;
+    runner.selectModel(els.modelSelect.value);
+    clearResults();
+    hideError();
+    els.selfTestOut.replaceChildren();
+    setStatus(runner.mode);
+    renderModelFacts();
+    setBusy(false);
+  });
 
   els.opacity.addEventListener('input', () => {
     els.opacityValue.textContent = `${els.opacity.value}%`;
@@ -315,13 +331,14 @@ async function classify() {
 
   const results = new Array(total);
   let done = 0;
+  const batchSize = Math.min(BATCH_SIZE, runner.maxBatch);
 
   try {
-    for (let start = 0; start < total; start += BATCH_SIZE) {
+    for (let start = 0; start < total; start += batchSize) {
       const batch = [];
       const specs = [];
 
-      for (let index = start; index < Math.min(start + BATCH_SIZE, total); index++) {
+      for (let index = start; index < Math.min(start + batchSize, total); index++) {
         const col = index % xs.length;
         const row = Math.floor(index / xs.length);
         const x = xs[col];
@@ -392,8 +409,10 @@ function renderResults() {
 
   for (const result of results) {
     counts[result.index] = (counts[result.index] || 0) + 1;
-    confidenceSum += result.confidence;
-    if (result.confidence < runner.threshold) uncertain++;
+    if (result.confidence !== null) {
+      confidenceSum += result.confidence;
+      if (result.confidence < runner.threshold) uncertain++;
+    }
   }
 
   const meanConfidence = confidenceSum / total;
@@ -427,7 +446,9 @@ function renderResults() {
     `);
   }
 
-  if (meanConfidence < 0.5 || uncertainShare > 0.3) {
+  if (!runner.hasConfidence) {
+    messages.push('<p class="muted">RBF SVM връща група за всеки участък. Оценка на увереността не е налична.</p>');
+  } else if (meanConfidence < 0.5 || uncertainShare > 0.3) {
     messages.push(`
       <div class="notice danger">
         <strong>Резултатът е несигурен.</strong>
@@ -461,7 +482,7 @@ function renderResults() {
     `);
   }
 
-  els.confidence.innerHTML = `
+  const confidenceSummary = runner.hasConfidence ? `
     <div class="conf-row">
       <span>Средна увереност</span>
       <div class="bar"><span style="width:${(meanConfidence * 100).toFixed(1)}%"></span></div>
@@ -471,10 +492,11 @@ function renderResults() {
       Несигурни участъци (под ${formatPercent(runner.threshold)}):
       <strong>${uncertain}</strong> от ${total} (${formatPercent(uncertainShare)}).
     </p>
-    ${messages.join('')}
-  `;
+  ` : '';
+  els.confidence.innerHTML = confidenceSummary + messages.join('');
 
-  els.resultMeta.textContent = `${total} участъка · ${runner.tileSize}×${runner.tileSize} px`;
+  const modelName = runner.mode === 'server' ? `${runner.name} · ` : '';
+  els.resultMeta.textContent = `${modelName}${total} участъка · ${runner.tileSize}×${runner.tileSize} px`;
   els.results.classList.remove('hidden');
 }
 
@@ -494,11 +516,11 @@ function drawOverlay() {
 
   for (const result of state.results) {
     const group = runner.groups[result.index] || runner.groups[0];
-    const alpha = Math.min(1, opacity * (0.3 + 0.7 * result.confidence));
+    const alpha = Math.min(1, opacity * (0.3 + 0.7 * (result.confidence ?? 1)));
     context.fillStyle = hexToRgba(group.color, alpha);
     context.fillRect(result.x, result.y, result.w, result.h);
 
-    if (els.markUncertain.checked && result.confidence < runner.threshold) {
+    if (els.markUncertain.checked && result.confidence !== null && result.confidence < runner.threshold) {
       context.strokeStyle = 'rgba(255, 255, 255, 0.95)';
       context.lineWidth = lineWidth;
       context.setLineDash([6, 4]);
@@ -549,7 +571,7 @@ function showTooltip(event) {
 
   els.tooltip.innerHTML = `
     <strong>${escapeHtml(group.name)}</strong>
-    <span>увереност ${formatPercent(tile.confidence)}</span>
+    ${tile.confidence === null ? '' : `<span>увереност ${formatPercent(tile.confidence)}</span>`}
     <small>участък ${col + 1} × ${row + 1}</small>
   `;
   els.tooltip.hidden = false;
@@ -588,9 +610,9 @@ function tileAt(x, y) {
 /* ------------------------------------------------------------------ */
 
 async function runSelfTest() {
-  if (!runner.hasTestExamples) return;
+  if (!runner.hasTestExamples || state.busy) return;
 
-  els.selfTestBtn.disabled = true;
+  setBusy(true);
   els.selfTestOut.innerHTML = '<p class="muted">Изчисляване…</p>';
 
   try {
@@ -602,8 +624,8 @@ async function runSelfTest() {
       <div class="notice ${allPass ? 'success' : 'danger'}">
         <strong>${allPass ? 'Проверката мина.' : 'Има разлика с очаквания резултат.'}</strong>
         <p>${allPass
-          ? 'Приложението връща същите класове като notebook-а за трите тестови примера.'
-          : 'Сравнете резултатите по-долу с preprocessing.json и проверете нормализацията.'}</p>
+          ? 'Предсказанията съвпадат със запазените примери.'
+          : 'В таблицата са показани примерите с разлика.'}</p>
       </div>
       <div class="table-wrap">
         <table>
@@ -616,8 +638,8 @@ async function runSelfTest() {
                 <td>${index + 1}</td>
                 <td>${groupName(row.expected)}</td>
                 <td>${groupName(row.predicted)}</td>
-                <td>${formatPercent(row.confidence)}</td>
-                <td>${row.maxDiff.toExponential(1)}</td>
+                <td>${row.confidence === null ? '—' : formatPercent(row.confidence)}</td>
+                <td>${row.maxDiff === null ? '—' : row.maxDiff.toExponential(1)}</td>
                 <td>${row.pass ? '✓' : '✗'}</td>
               </tr>
             `).join('')}
@@ -634,7 +656,7 @@ async function runSelfTest() {
       </div>
     `;
   } finally {
-    els.selfTestBtn.disabled = false;
+    setBusy(false);
   }
 }
 
@@ -645,9 +667,13 @@ async function runSelfTest() {
 function setStatus(mode) {
   const title = els.modelStatus.querySelector('.status-text strong');
   const text = els.modelStatus.querySelector('.status-text span');
-  els.modelStatus.dataset.mode = mode;
+  els.modelStatus.dataset.mode = mode === 'server' ? 'model' : mode;
 
-  if (mode === 'model') {
+  if (mode === 'server') {
+    title.textContent = runner.name;
+    text.textContent = `${runner.height}×${runner.width} px · ${runner.groups.length} групи · FastAPI`;
+    els.modelStatus.title = '';
+  } else if (mode === 'model') {
     title.textContent = 'Моделът е зареден';
     text.textContent = `CNN · ${runner.height}×${runner.width} px · `
       + `${runner.groups.length} групи · изпълнение в браузъра`;
@@ -659,6 +685,10 @@ function setStatus(mode) {
       ? 'Липсват файловете на модела. Поставете ги в папка model/. Резултатите са евристични.'
       : 'Моделът не се зареди. Резултатите са евристични — вижте конзолата за грешката.';
     els.modelStatus.title = reason ? String(reason.message || reason) : '';
+  } else if (mode === 'error') {
+    title.textContent = 'Сървърът не е достъпен';
+    text.textContent = 'Стартирайте FastAPI сървъра и презаредете страницата.';
+    els.modelStatus.title = runner.modelError?.message ?? '';
   } else {
     title.textContent = 'Зареждане на модела…';
     text.textContent = 'Това може да отнеме няколко секунди.';
@@ -669,15 +699,15 @@ function setStatus(mode) {
 function renderModelFacts() {
   if (!els.modelFacts) return;
   const facts = [
-    ['Вход', `${runner.height}×${runner.width} px · RGB (float32)`],
+    ['Вход', `${runner.height}×${runner.width} px · RGB`],
     ['Изход', `${runner.groups.length} групи: ${runner.groups.map((group) => group.name).join(' · ')}`],
-    ['Нормализация', runner.normalizationLabel],
+    ['Признаци', runner.activeModel?.inputs ?? runner.normalizationLabel],
     ['Данни', 'EuroSAT RGB · 27 000 снимки · 64×64 px'],
-    ['Изпълнение', runner.mode === 'model'
+    ['Изпълнение', runner.mode === 'server' ? 'FastAPI сървър' : runner.mode === 'model'
       ? 'изцяло в браузъра (TensorFlow.js)'
       : runner.mode === 'demo'
         ? 'демо евристика (моделът липсва)'
-        : 'зареждане…'],
+        : runner.mode === 'error' ? 'сървърът не е достъпен' : 'зареждане…'],
   ];
   els.modelFacts.innerHTML = facts.map(([term, value]) => `
     <dt>${escapeHtml(term)}</dt><dd>${escapeHtml(value)}</dd>
@@ -696,6 +726,9 @@ function setBusy(busy) {
   els.dropzone.classList.toggle('disabled', busy);
   els.classifyBtn.disabled = busy || !state.source || !runner.ready;
   els.resetBtn.disabled = busy || !state.source;
+  els.modelSelect.disabled = busy || runner.mode !== 'server';
+  els.selfTestBtn.disabled = busy || !runner.hasTestExamples;
+  els.markUncertain.disabled = !runner.hasConfidence;
   if (busy) hideTooltip();
 }
 

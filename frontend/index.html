@@ -4,10 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Карта на човешкото въздействие · EuroSAT</title>
-  <meta name="description" content="Качете сателитна снимка и вижте кои участъци са природни, земеделски и урбанизирани. Класификацията се изпълнява изцяло в браузъра.">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <meta name="description" content="Качете сателитна снимка и вижте кои участъци са природни, земеделски и урбанизирани.">
   <link rel="stylesheet" href="css/styles.css">
-  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#map-section">Към приложението</a>
@@ -69,6 +67,10 @@
           <div class="file-info hidden" id="fileInfo"></div>
 
           <div class="options">
+            <label class="model-choice" id="modelChoice" hidden>
+              <span>Модел за класификация</span>
+              <select id="modelSelect" disabled></select>
+            </label>
             <label class="switch">
               <input type="checkbox" id="downscale" checked>
               <span>Намали големи снимки до 2000 px</span>
@@ -143,34 +145,125 @@
       <section class="panel about" aria-labelledby="about-title">
         <div class="panel-head">
           <h2 id="about-title">За модела</h2>
-          <span class="badge-soft">CNN, обучена от нулата</span>
+          <span class="badge-soft">EuroSAT RGB</span>
         </div>
 
-        <div class="about-grid">
-          <div>
-            <h3>Архитектура на финалния модел</h3>
-            <figure class="arch">
-              <img id="architectureImage" src="assets/architecture.png"
-                   alt="Диаграма на финалния CNN модел"
-                   onerror="this.style.display='none';document.getElementById('architectureFallback').hidden=false;">
-              <p id="architectureFallback" class="fallback" hidden>
-                Диаграмата на финалния модел ще бъде добавена като
-                <code>assets/architecture.png</code>.
-              </p>
-              <figcaption>Диаграмата се генерира от екипа и съответства на <code>model.summary()</code>.</figcaption>
-            </figure>
+        <section class="study-showcase" id="model-study" aria-labelledby="study-title">
+          <h3 id="study-title">Сравнение на моделите</h3>
+          <p>Дълбоката CNN води върху валидационните данни. Тя постигна
+            <strong>95,85% точност</strong> върху отделните 4&nbsp;050 тестови участъка от EuroSAT.</p>
+          <div class="table-wrap">
+            <table class="study-ranking">
+              <caption>Един и същ валидационен набор от 4&nbsp;050 участъка</caption>
+              <thead>
+                <tr><th scope="col">Модел</th><th scope="col">Macro F1</th><th scope="col">Точност</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Дълбока CNN</th><td><strong>0,9584</strong></td><td><strong>96,35%</strong></td></tr>
+                <tr><th scope="row">YOLO-подобна CNN</th><td>0,9410</td><td>94,67%</td></tr>
+                <tr><th scope="row">Vision Transformer</th><td>0,9179</td><td>92,37%</td></tr>
+                <tr><th scope="row">RBF SVM</th><td>0,9100</td><td>91,60%</td></tr>
+              </tbody>
+            </table>
           </div>
 
+          <h3>Архитектури</h3>
+          <details class="study-disclosure" name="study-architectures" open>
+            <summary>Дълбока CNN · финален модел</summary>
+            <figure class="study-figure">
+              <div class="study-plot" role="region" aria-label="Дълбока CNN · финален модел" tabindex="0">
+                <img src="assets/study/deep_cnn_architecture.png" width="2417" height="506" loading="lazy"
+                     alt="Девет входни канала, три конволюционни блока с 24, 48 и 96 филтъра и три изходни вероятности.">
+              </div>
+              <figcaption>RGB и шест изчислени признака · 168 795 параметъра. <a href="assets/study/deep_cnn_architecture.png">Вижте в пълен размер</a></figcaption>
+            </figure>
+          </details>
+          <details class="study-disclosure" name="study-architectures">
+            <summary>YOLO-подобна CNN</summary>
+            <figure class="study-figure">
+              <div class="study-plot" role="region" aria-label="YOLO-подобна CNN" tabindex="0">
+                <img src="assets/study/yolo_cnn_architecture.png" width="2074" height="506" loading="lazy"
+                     alt="Три конволюционни етапа с разклонения и остатъчни връзки, последвани от класификация.">
+              </div>
+              <figcaption>Три конволюционни етапа · 138 787 параметъра. <a href="assets/study/yolo_cnn_architecture.png">Вижте в пълен размер</a></figcaption>
+            </figure>
+          </details>
+          <details class="study-disclosure" name="study-architectures">
+            <summary>Vision Transformer (ViT)</summary>
+            <figure class="study-figure">
+              <div class="study-plot" role="region" aria-label="Vision Transformer (ViT)" tabindex="0">
+                <img src="assets/study/vit_architecture.png" width="2074" height="506" loading="lazy"
+                     alt="Проекция на участъка до 64 токена, позиционни представяния и два трансформър блока.">
+              </div>
+              <figcaption>64 токена и два трансформър блока · 68 931 параметъра. <a href="assets/study/vit_architecture.png">Вижте в пълен размер</a></figcaption>
+            </figure>
+          </details>
+          <details class="study-disclosure" name="study-architectures">
+            <summary>RBF SVM</summary>
+            <figure class="study-figure">
+              <div class="study-plot" role="region" aria-label="RBF SVM" tabindex="0">
+                <img src="assets/study/svm_architecture.png" width="1731" height="506" loading="lazy"
+                     alt="RGB, LBP и Gabor дескриптори се стандартизират и подават на RBF SVM.">
+              </div>
+              <figcaption>104 числови признака и 5 841 опорни вектора. <a href="assets/study/svm_architecture.png">Вижте в пълен размер</a></figcaption>
+            </figure>
+          </details>
+
+          <h3>Графики от експериментите</h3>
+          <details class="study-disclosure" name="study-experiments">
+            <summary>Дълбока CNN · криви на обучението</summary>
+            <figure class="study-figure">
+              <div class="study-plot" role="region" aria-label="Дълбока CNN · криви на обучението" tabindex="0">
+                <img src="assets/study/deep_cnn_learning_curves.png" width="1556" height="576" loading="lazy"
+                     alt="Загуба и точност по епохи за RGB и за RGB с шест признака.">
+              </div>
+              <figcaption><a href="assets/study/deep_cnn_learning_curves.png">Вижте в пълен размер</a></figcaption>
+            </figure>
+          </details>
+          <details class="study-disclosure" name="study-experiments">
+            <summary>RBF SVM · сравнение на признаците</summary>
+            <figure class="study-figure">
+              <div class="study-plot" role="region" aria-label="RBF SVM · сравнение на признаците" tabindex="0">
+                <img src="assets/study/svm_feature_comparison.png" width="1836" height="1346" loading="lazy"
+                     alt="Валидационна macro F1 при скрининг и потвърждение на наборите от признаци за SVM.">
+              </div>
+              <figcaption><a href="assets/study/svm_feature_comparison.png">Вижте в пълен размер</a></figcaption>
+            </figure>
+          </details>
+          <details class="study-disclosure" name="study-experiments">
+            <summary>CNN и SVM · точност и macro F1</summary>
+            <figure class="study-figure">
+              <div class="study-plot" role="region" aria-label="CNN и SVM · точност и macro F1" tabindex="0">
+                <img src="assets/study/cnn_svm_validation_comparison.png" width="1556" height="520" loading="lazy"
+                     alt="Точност и macro F1 за CNN и SVM с базовите и избраните признаци.">
+              </div>
+              <figcaption><a href="assets/study/cnn_svm_validation_comparison.png">Вижте в пълен размер</a></figcaption>
+            </figure>
+          </details>
+          <details class="study-disclosure" name="study-experiments">
+            <summary>CNN и SVM · матрици на грешките</summary>
+            <figure class="study-figure">
+              <div class="study-plot" role="region" aria-label="CNN и SVM · матрици на грешките" tabindex="0">
+                <img src="assets/study/cnn_svm_validation_confusion.png" width="1413" height="642" loading="lazy"
+                     alt="Валидационни матрици с брой участъци и процент по истинска група за CNN и SVM.">
+              </div>
+              <figcaption><a href="assets/study/cnn_svm_validation_confusion.png">Вижте в пълен размер</a></figcaption>
+            </figure>
+          </details>
+        </section>
+
+        <div class="about-grid study-app-details">
           <div>
             <h3>Какво прави приложението</h3>
             <ul class="plain-list">
               <li>Разделя снимката на участъци с размер на входа на модела.</li>
-              <li>Нормализира пикселите според <code>preprocessing.json</code>.</li>
-              <li>Изпълнява модела в браузъра чрез TensorFlow.js.</li>
+              <li>Изпраща RGB участъците към сървъра за подготовка и класификация.</li>
               <li>Оцветява всеки участък и изчислява дяловете по групи.</li>
-              <li>Показва увереността и предупреждава при несигурен резултат.</li>
+              <li>Показва увереността за моделите, които връщат вероятности.</li>
             </ul>
 
+          </div>
+          <div>
             <h3>Данни и модел</h3>
             <dl class="facts" id="modelFacts"></dl>
           </div>
@@ -178,7 +271,7 @@
 
         <h3>Път на данните в приложението</h3>
         <img class="data-path" src="assets/data-path.svg"
-             alt="Схема: снимка → подготовка по preprocessing.json → CNN → карта и обобщение">
+             alt="Схема: снимка → RGB участъци → сървърна класификация → карта и обобщение">
 
         <div class="about-grid">
           <div>
@@ -203,11 +296,10 @@
         </div>
 
         <details class="self-test">
-          <summary>Проверка с тестовите примери от <code>preprocessing.json</code></summary>
+          <summary>Проверка със запазени примери</summary>
           <p class="muted">
-            Приложението подава трите запазени примера директно на модела и сравнява
-            предсказанията с очакваните. Така се проверява, че браузърът дава същите
-            резултати като notebook-а.
+            Избраният модел предсказва групите на запазени участъци. Резултатите се
+            сравняват с предсказанията, записани при оценяването на модела.
           </p>
           <button class="btn ghost" id="selfTestBtn" type="button" disabled>Пусни проверката</button>
           <div class="self-test-out" id="selfTestOut"></div>
@@ -262,7 +354,7 @@
     <div class="wrap">
       <p>Курсов проект по „Изкуствени невронни мрежи“ · EuroSAT (Helber et al., 2019)</p>
       <p class="muted">
-        Моделът се изпълнява изцяло в браузъра. Резултатите са ориентировъчни и не
+        Резултатите от избрания модел са ориентировъчни и не
         заменят теренна проверка.
       </p>
     </div>

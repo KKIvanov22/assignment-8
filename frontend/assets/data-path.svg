@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 200" role="img"
      aria-labelledby="title desc" font-family="Segoe UI, Arial, sans-serif">
   <title id="title">Път на данните в приложението</title>
-  <desc id="desc">Сателитна снимка се разделя на участъци, нормализира се според preprocessing.json, класифицира се от CNN и се показва като карта с обобщение.</desc>
+  <desc id="desc">Браузърът разделя снимката на RGB участъци, сървърът извлича признаци и класифицира участъците, а браузърът показва картата.</desc>
 
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5"
@@ -27,7 +27,7 @@
     <rect x="260" y="46" width="200" height="84" rx="10" fill="#f4f7fb" stroke="#c6d5e9"/>
     <text x="360" y="75" text-anchor="middle" font-size="15" font-weight="700" fill="#1b241d">2. Подготовка</text>
     <text x="360" y="97" text-anchor="middle" font-size="12" fill="#55605a">участъци 64 × 64 px</text>
-    <text x="360" y="114" text-anchor="middle" font-size="12" fill="#55605a">нормализация по preprocessing.json</text>
+    <text x="360" y="114" text-anchor="middle" font-size="12" fill="#55605a">RGB участъци към сървъра</text>
   </g>
 
   <line x1="466" y1="88" x2="493" y2="88" stroke="#7d8f7c" stroke-width="2" marker-end="url(#arrow)"/>
@@ -35,9 +35,9 @@
   <!-- 3 -->
   <g>
     <rect x="500" y="46" width="200" height="84" rx="10" fill="#f7f3fb" stroke="#d7c9e6"/>
-    <text x="600" y="75" text-anchor="middle" font-size="15" font-weight="700" fill="#1b241d">3. CNN модел</text>
-    <text x="600" y="97" text-anchor="middle" font-size="12" fill="#55605a">вероятности за 3 групи</text>
-    <text x="600" y="114" text-anchor="middle" font-size="12" fill="#55605a">изпълнение в браузъра</text>
+    <text x="600" y="75" text-anchor="middle" font-size="15" font-weight="700" fill="#1b241d">3. Модел</text>
+    <text x="600" y="97" text-anchor="middle" font-size="12" fill="#55605a">извличане на признаци</text>
+    <text x="600" y="114" text-anchor="middle" font-size="12" fill="#55605a">сървърна класификация</text>
   </g>
 
   <line x1="706" y1="88" x2="733" y2="88" stroke="#7d8f7c" stroke-width="2" marker-end="url(#arrow)"/>
@@ -47,10 +47,10 @@
     <rect x="740" y="46" width="200" height="84" rx="10" fill="#fdf8ee" stroke="#ecd39c"/>
     <text x="840" y="75" text-anchor="middle" font-size="15" font-weight="700" fill="#1b241d">4. Резултат</text>
     <text x="840" y="97" text-anchor="middle" font-size="12" fill="#55605a">цветна карта върху снимката</text>
-    <text x="840" y="114" text-anchor="middle" font-size="12" fill="#55605a">дялове + увереност</text>
+    <text x="840" y="114" text-anchor="middle" font-size="12" fill="#55605a">дялове по групи</text>
   </g>
 
   <text x="480" y="171" text-anchor="middle" font-size="12" fill="#7a857c">
-    Целият път се изпълнява в браузъра на потребителя — без собствен сървър.
+    Подготовката на признаците и предсказанията се изпълняват от FastAPI сървъра.
   </text>
 </svg>
