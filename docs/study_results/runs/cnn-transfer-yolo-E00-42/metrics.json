@@ -1,0 +1,96 @@
+{
+  "experiment": "E00",
+  "model": "CNN",
+  "architecture": "yolo",
+  "phase": "transfer",
+  "features": [],
+  "seed": 42,
+  "training_examples": 18900,
+  "hypothesis": "yolo may learn complementary spatial representations. Check the same inputs against its RGB control. RGB preserves color and spatial structure as the control.",
+  "batch_size": 64,
+  "max_epochs": 20,
+  "patience": 4,
+  "class_weight": [
+    0.6685059422750425,
+    1.6389177939646202,
+    1.1186079545454546
+  ],
+  "augmentation": false,
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "accuracy": 0.9330864197530864,
+  "macro_f1": 0.9262922763325668,
+  "recall_natural": 0.9271294928606598,
+  "recall_agricultural": 0.9053892215568863,
+  "recall_urbanised": 0.9628378378378378,
+  "classification_report": {
+    "Natural": {
+      "precision": 0.9519716885743175,
+      "recall": 0.9271294928606598,
+      "f1-score": 0.939386380643552,
+      "support": 2031.0
+    },
+    "Agricultural": {
+      "precision": 0.842809364548495,
+      "recall": 0.9053892215568863,
+      "f1-score": 0.8729792147806005,
+      "support": 835.0
+    },
+    "Urbanised": {
+      "precision": 0.9702127659574468,
+      "recall": 0.9628378378378378,
+      "f1-score": 0.9665112335735481,
+      "support": 1184.0
+    },
+    "accuracy": 0.9330864197530864,
+    "macro avg": {
+      "precision": 0.9216646063600864,
+      "recall": 0.9317855174184614,
+      "f1-score": 0.9262922763325668,
+      "support": 4050.0
+    },
+    "weighted avg": {
+      "precision": 0.9347980824163082,
+      "recall": 0.9330864197530864,
+      "f1-score": 0.9336248602419597,
+      "support": 4050.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      1883,
+      121,
+      27
+    ],
+    [
+      71,
+      756,
+      8
+    ],
+    [
+      24,
+      20,
+      1140
+    ]
+  ],
+  "original_class_accuracy": {
+    "AnnualCrop": 0.9152173913043479,
+    "Forest": 0.9978768577494692,
+    "HerbaceousVegetation": 0.7719714964370546,
+    "Highway": 0.8864265927977839,
+    "Industrial": 0.997275204359673,
+    "Pasture": 0.9301587301587302,
+    "PermanentCrop": 0.8933333333333333,
+    "Residential": 0.9956140350877193,
+    "River": 0.9242819843342036,
+    "SeaLake": 1.0
+  },
+  "preprocess_ms": 0.0952699999743345,
+  "inference_ms": 12.52621500011628,
+  "train_seconds": 165.99803020000036,
+  "model_mb": 1.779482,
+  "parameters": 137059,
+  "epochs": 14,
+  "best_loss_epoch": 10,
+  "run_id": "cnn-transfer-yolo-E00-42"
+}

@@ -1,0 +1,63 @@
+{
+  "group": "Natural",
+  "training_counts": [
+    9424,
+    3844,
+    5632
+  ],
+  "accuracy": 0.5014814814814815,
+  "macro_f1": 0.22266074658773227,
+  "recall_natural": 1.0,
+  "recall_agricultural": 0.0,
+  "recall_urbanised": 0.0,
+  "classification_report": {
+    "Natural": {
+      "precision": 0.5014814814814815,
+      "recall": 1.0,
+      "f1-score": 0.6679822397631968,
+      "support": 2031.0
+    },
+    "Agricultural": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 835.0
+    },
+    "Urbanised": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 1184.0
+    },
+    "accuracy": 0.5014814814814815,
+    "macro avg": {
+      "precision": 0.1671604938271605,
+      "recall": 0.3333333333333333,
+      "f1-score": 0.22266074658773227,
+      "support": 4050.0
+    },
+    "weighted avg": {
+      "precision": 0.2514836762688615,
+      "recall": 0.5014814814814815,
+      "f1-score": 0.33498072319976613,
+      "support": 4050.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      2031,
+      0,
+      0
+    ],
+    [
+      835,
+      0,
+      0
+    ],
+    [
+      1184,
+      0,
+      0
+    ]
+  ]
+}

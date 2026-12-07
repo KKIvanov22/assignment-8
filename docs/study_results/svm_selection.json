@@ -1,0 +1,41 @@
+{
+  "baseline": "E00",
+  "selected": "SVM-combined",
+  "ablation_parent": "E10",
+  "ablation_reuses": [
+    {
+      "removed": "exg",
+      "result": "E12-without-exg"
+    },
+    {
+      "removed": "sobel",
+      "result": "E12-without-sobel"
+    },
+    {
+      "removed": "local_std",
+      "result": "E12-without-local_std"
+    },
+    {
+      "removed": "gabor",
+      "result": "E12-without-gabor"
+    },
+    {
+      "removed": "saturation",
+      "result": "E12-without-saturation"
+    },
+    {
+      "removed": "green_red",
+      "result": "E12-without-green_red"
+    },
+    {
+      "removed": "entropy",
+      "result": "E12-without-entropy"
+    }
+  ],
+  "seed_policy": "Full-data RBF SVC is deterministic. Confirmation is one distinct fit per configuration.",
+  "finalists": [
+    "SVM-combined",
+    "E12-without-gabor",
+    "E12-without-local_std"
+  ]
+}

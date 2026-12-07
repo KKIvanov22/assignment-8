@@ -1,0 +1,98 @@
+{
+  "experiment": "E04",
+  "model": "CNN",
+  "architecture": "small",
+  "phase": "screen",
+  "features": [
+    "gabor"
+  ],
+  "seed": 42,
+  "training_examples": 18900,
+  "hypothesis": "Oriented energy separates crop rows and repeated urban structures.",
+  "batch_size": 64,
+  "max_epochs": 20,
+  "patience": 4,
+  "class_weight": [
+    0.6685059422750425,
+    1.6389177939646202,
+    1.1186079545454546
+  ],
+  "augmentation": false,
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "accuracy": 0.8503703703703703,
+  "macro_f1": 0.8444736904369705,
+  "recall_natural": 0.79369768586903,
+  "recall_agricultural": 0.8922155688622755,
+  "recall_urbanised": 0.9180743243243243,
+  "classification_report": {
+    "Natural": {
+      "precision": 0.9426900584795321,
+      "recall": 0.79369768586903,
+      "f1-score": 0.8618016573108794,
+      "support": 2031.0
+    },
+    "Agricultural": {
+      "precision": 0.731827111984283,
+      "recall": 0.8922155688622755,
+      "f1-score": 0.8041014570966001,
+      "support": 835.0
+    },
+    "Urbanised": {
+      "precision": 0.8222390317700454,
+      "recall": 0.9180743243243243,
+      "f1-score": 0.8675179569034318,
+      "support": 1184.0
+    },
+    "accuracy": 0.8503703703703703,
+    "macro avg": {
+      "precision": 0.8322520674112868,
+      "recall": 0.8679958596852101,
+      "f1-score": 0.8444736904369705,
+      "support": 4050.0
+    },
+    "weighted avg": {
+      "precision": 0.8640025088628492,
+      "recall": 0.8503703703703703,
+      "f1-score": 0.8515765786784496,
+      "support": 4050.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      1612,
+      210,
+      209
+    ],
+    [
+      64,
+      745,
+      26
+    ],
+    [
+      34,
+      63,
+      1087
+    ]
+  ],
+  "original_class_accuracy": {
+    "AnnualCrop": 0.9347826086956522,
+    "Forest": 1.0,
+    "HerbaceousVegetation": 0.5605700712589073,
+    "Highway": 0.7506925207756233,
+    "Industrial": 0.997275204359673,
+    "Pasture": 0.8634920634920635,
+    "PermanentCrop": 0.84,
+    "Residential": 0.9868421052631579,
+    "River": 0.5221932114882507,
+    "SeaLake": 0.981859410430839
+  },
+  "preprocess_ms": 6.214180000051783,
+  "inference_ms": 10.38135500007229,
+  "train_seconds": 109.0499735000003,
+  "model_mb": 0.357329,
+  "parameters": 25907,
+  "epochs": 20,
+  "best_loss_epoch": 19,
+  "run_id": "cnn-screen-small-E04-42"
+}

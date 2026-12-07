@@ -1,0 +1,103 @@
+{
+  "experiment": "E12-without-gabor",
+  "model": "CNN",
+  "architecture": "deep",
+  "phase": "transfer",
+  "features": [
+    "exg",
+    "sobel",
+    "local_std",
+    "saturation",
+    "green_red",
+    "entropy"
+  ],
+  "seed": 42,
+  "training_examples": 18900,
+  "hypothesis": "deep may learn complementary spatial representations. Check the same inputs against its RGB control. Removing a redundant filter preserves quality and lowers preprocessing cost.",
+  "batch_size": 64,
+  "max_epochs": 20,
+  "patience": 4,
+  "class_weight": [
+    0.6685059422750425,
+    1.6389177939646202,
+    1.1186079545454546
+  ],
+  "augmentation": false,
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "accuracy": 0.9634567901234568,
+  "macro_f1": 0.9583984448863733,
+  "recall_natural": 0.9675036927621861,
+  "recall_agricultural": 0.9149700598802395,
+  "recall_urbanised": 0.9907094594594594,
+  "classification_report": {
+    "Natural": {
+      "precision": 0.9732540861812778,
+      "recall": 0.9675036927621861,
+      "f1-score": 0.9703703703703703,
+      "support": 2031.0
+    },
+    "Agricultural": {
+      "precision": 0.9467162329615861,
+      "recall": 0.9149700598802395,
+      "f1-score": 0.9305724725943971,
+      "support": 835.0
+    },
+    "Urbanised": {
+      "precision": 0.9583333333333334,
+      "recall": 0.9907094594594594,
+      "f1-score": 0.9742524916943521,
+      "support": 1184.0
+    },
+    "accuracy": 0.9634567901234568,
+    "macro avg": {
+      "precision": 0.9594345508253991,
+      "recall": 0.957727737367295,
+      "f1-score": 0.9583984448863733,
+      "support": 4050.0
+    },
+    "weighted avg": {
+      "precision": 0.9634206840058682,
+      "recall": 0.9634567901234568,
+      "f1-score": 0.9633000461739891,
+      "support": 4050.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      1965,
+      38,
+      28
+    ],
+    [
+      48,
+      764,
+      23
+    ],
+    [
+      6,
+      5,
+      1173
+    ]
+  ],
+  "original_class_accuracy": {
+    "AnnualCrop": 0.9478260869565217,
+    "Forest": 0.9872611464968153,
+    "HerbaceousVegetation": 0.9619952494061758,
+    "Highway": 0.9722991689750693,
+    "Industrial": 0.997275204359673,
+    "Pasture": 0.9650793650793651,
+    "PermanentCrop": 0.8746666666666667,
+    "Residential": 1.0,
+    "River": 0.9190600522193212,
+    "SeaLake": 0.9954648526077098
+  },
+  "preprocess_ms": 1.480095000079018,
+  "inference_ms": 10.053300000026866,
+  "train_seconds": 246.5524803999997,
+  "model_mb": 2.130232,
+  "parameters": 168795,
+  "epochs": 19,
+  "best_loss_epoch": 15,
+  "run_id": "cnn-transfer-deep-E12-without-gabor-42"
+}

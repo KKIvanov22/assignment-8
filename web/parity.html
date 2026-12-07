@@ -1,0 +1,52 @@
+﻿<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Kazus 8 browser parity</title>
+<script src="/tf.min.js"></script>
+<script type="module">
+import { preprocess } from "./preprocessing.mjs";
+
+function maxError(a, b) {
+  if (a.length !== b.length) throw new Error("Array size mismatch");
+  return a.reduce((difference, value, index) => Math.max(difference, Math.abs(value - b[index])), 0);
+}
+
+async function test() {
+  await tf.setBackend("cpu");
+  const config = await (await fetch("/preprocessing.json")).json();
+  const fixtures = await (await fetch("/parity_fixtures.json")).json();
+  const model = await tf.loadGraphModel("/model.json");
+  const rows = [];
+  for (const fixture of fixtures.selected) {
+    const actual = preprocess(Uint8Array.from(fixture.raw), config);
+    const tensor = tf.tensor4d(actual, [1, ...config.input_shape]);
+    const output = model.predict(tensor);
+    const probabilities = Array.from(await output.data());
+    tensor.dispose();
+    output.dispose();
+    rows.push({
+      id: fixture.id,
+      map_error: maxError(actual, fixture.maps),
+      prediction_error: maxError(probabilities, fixture.probabilities),
+      same_class: probabilities.indexOf(Math.max(...probabilities)) ===
+        fixture.probabilities.indexOf(Math.max(...fixture.probabilities))
+    });
+  }
+  const filters = fixtures.all_filters.samples.map(fixture => ({
+    id: fixture.id,
+    map_error: maxError(
+      preprocess(Uint8Array.from(fixture.raw), fixtures.all_filters.config), fixture.maps
+    ),
+  }));
+  model.dispose();
+  const passed = rows.every(row => row.map_error <= 5e-5 && row.prediction_error <= 1e-4 && row.same_class)
+    && filters.every(row => row.map_error <= 5e-5);
+  return {
+    passed, checkpoint_sha256: config.checkpoint_sha256,
+    map_tolerance: 5e-5, prediction_tolerance: 1e-4, selected: rows, all_filters: filters,
+  };
+}
+window.parity = test().catch(error => ({error: String(error.stack ?? error)}));
+</script>
+<p>Python and browser parity check</p>
+</html>

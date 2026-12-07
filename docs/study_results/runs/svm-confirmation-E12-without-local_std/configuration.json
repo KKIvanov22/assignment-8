@@ -1,0 +1,25 @@
+{
+  "experiment": "E12-without-local_std",
+  "model": "SVM",
+  "phase": "confirmation",
+  "features": [
+    "exg",
+    "sobel",
+    "gabor",
+    "saturation",
+    "green_red",
+    "entropy"
+  ],
+  "extra_descriptors": [],
+  "seed": 42,
+  "training_examples": 18900,
+  "hypothesis": "Removing a redundant filter preserves quality and lowers preprocessing cost.",
+  "class_weight": {
+    "0": 0.6685059422750425,
+    "1": 1.6389177939646202,
+    "2": 1.1186079545454546
+  },
+  "kernel": "rbf",
+  "C": 1,
+  "gamma": "scale"
+}

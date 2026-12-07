@@ -1,0 +1,23 @@
+{
+  "experiment": "E03",
+  "model": "CNN",
+  "architecture": "small",
+  "phase": "screen",
+  "features": [
+    "local_std"
+  ],
+  "seed": 42,
+  "training_examples": 18900,
+  "hypothesis": "Local variance separates smooth water and dense built texture.",
+  "batch_size": 64,
+  "max_epochs": 20,
+  "patience": 4,
+  "class_weight": [
+    0.6685059422750425,
+    1.6389177939646202,
+    1.1186079545454546
+  ],
+  "augmentation": false,
+  "optimizer": "Adam",
+  "learning_rate": 0.001
+}

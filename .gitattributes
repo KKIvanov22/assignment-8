@@ -1,0 +1,3 @@
+# Preserve the exact bytes referenced by the study's recorded checksums.
+/docs/study_results/split_manifest.csv -text whitespace=cr-at-eol
+/docs/study_results/bulgaria/source_manifest.csv -text whitespace=cr-at-eol

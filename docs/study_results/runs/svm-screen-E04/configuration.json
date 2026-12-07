@@ -1,0 +1,20 @@
+{
+  "experiment": "E04",
+  "model": "SVM",
+  "phase": "screen",
+  "features": [
+    "gabor"
+  ],
+  "extra_descriptors": [],
+  "seed": 42,
+  "training_examples": 6000,
+  "hypothesis": "Oriented energy separates crop rows and repeated urban structures.",
+  "class_weight": {
+    "0": 0.6685059422750425,
+    "1": 1.6389177939646202,
+    "2": 1.1186079545454546
+  },
+  "kernel": "rbf",
+  "C": 1,
+  "gamma": "scale"
+}

@@ -1,0 +1,98 @@
+{
+  "experiment": "E05",
+  "model": "CNN",
+  "architecture": "small",
+  "phase": "screen",
+  "features": [
+    "saturation"
+  ],
+  "seed": 42,
+  "training_examples": 18900,
+  "hypothesis": "Saturation separates low-color built surfaces from vivid landscapes.",
+  "batch_size": 64,
+  "max_epochs": 20,
+  "patience": 4,
+  "class_weight": [
+    0.6685059422750425,
+    1.6389177939646202,
+    1.1186079545454546
+  ],
+  "augmentation": false,
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "accuracy": 0.8417283950617284,
+  "macro_f1": 0.828850143763343,
+  "recall_natural": 0.8616445100935499,
+  "recall_agricultural": 0.8778443113772455,
+  "recall_urbanised": 0.7820945945945946,
+  "classification_report": {
+    "Natural": {
+      "precision": 0.8933129147524247,
+      "recall": 0.8616445100935499,
+      "f1-score": 0.8771929824561403,
+      "support": 2031.0
+    },
+    "Agricultural": {
+      "precision": 0.6818604651162791,
+      "recall": 0.8778443113772455,
+      "f1-score": 0.7675392670157068,
+      "support": 835.0
+    },
+    "Urbanised": {
+      "precision": 0.9114173228346457,
+      "recall": 0.7820945945945946,
+      "f1-score": 0.8418181818181818,
+      "support": 1184.0
+    },
+    "accuracy": 0.8417283950617284,
+    "macro avg": {
+      "precision": 0.8288635675677831,
+      "recall": 0.84052780535513,
+      "f1-score": 0.828850143763343,
+      "support": 4050.0
+    },
+    "weighted avg": {
+      "precision": 0.8550099082643179,
+      "recall": 0.8417283950617284,
+      "f1-score": 0.8442436944689541,
+      "support": 4050.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      1750,
+      206,
+      75
+    ],
+    [
+      87,
+      733,
+      15
+    ],
+    [
+      122,
+      136,
+      926
+    ]
+  ],
+  "original_class_accuracy": {
+    "AnnualCrop": 0.8760869565217392,
+    "Forest": 0.9936305732484076,
+    "HerbaceousVegetation": 0.6294536817102138,
+    "Highway": 0.3601108033240997,
+    "Industrial": 0.9809264305177112,
+    "Pasture": 0.9142857142857143,
+    "PermanentCrop": 0.88,
+    "Residential": 0.956140350877193,
+    "River": 0.7597911227154047,
+    "SeaLake": 0.9931972789115646
+  },
+  "preprocess_ms": 0.4243399998813402,
+  "inference_ms": 4.074469999795838,
+  "train_seconds": 50.965849100000014,
+  "model_mb": 0.357329,
+  "parameters": 25907,
+  "epochs": 11,
+  "best_loss_epoch": 7,
+  "run_id": "cnn-screen-small-E05-42"
+}

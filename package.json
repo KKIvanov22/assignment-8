@@ -1,0 +1,9 @@
+{
+  "name": "kazus8-browser-validation",
+  "private": true,
+  "scripts": {"test": "node web/parity.mjs"},
+  "dependencies": {
+    "@tensorflow/tfjs": "4.22.0",
+    "playwright-core": "1.55.1"
+  }
+}

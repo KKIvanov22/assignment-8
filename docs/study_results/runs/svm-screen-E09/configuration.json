@@ -1,0 +1,23 @@
+{
+  "experiment": "E09",
+  "model": "SVM",
+  "phase": "screen",
+  "features": [
+    "exg",
+    "sobel",
+    "local_std",
+    "gabor"
+  ],
+  "extra_descriptors": [],
+  "seed": 42,
+  "training_examples": 6000,
+  "hypothesis": "Adding periodic structure improves the vegetation/edge/texture combination.",
+  "class_weight": {
+    "0": 0.6685059422750425,
+    "1": 1.6389177939646202,
+    "2": 1.1186079545454546
+  },
+  "kernel": "rbf",
+  "C": 1,
+  "gamma": "scale"
+}

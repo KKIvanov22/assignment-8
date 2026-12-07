@@ -1,0 +1,160 @@
+{
+  "selected": "E12-without-gabor",
+  "transfer_probe": "E12-without-gabor",
+  "baseline": {
+    "experiment": "E00",
+    "features": [],
+    "seeds": [
+      42,
+      7,
+      123
+    ],
+    "scores": [
+      0.8626651980460065,
+      0.8202789371882316,
+      0.8248746465786893
+    ],
+    "mean_macro_f1": 0.8359395939376424,
+    "sd_macro_f1": 0.02325883858704339,
+    "mean_preprocess_ms": 0.07055000010799024,
+    "recall_natural": 0.8458887247661252,
+    "recall_agricultural": 0.8183632734530938,
+    "recall_urbanised": 0.8679617117117117
+  },
+  "finalists": [
+    {
+      "experiment": "E12-without-gabor",
+      "features": [
+        "exg",
+        "sobel",
+        "local_std",
+        "saturation",
+        "green_red",
+        "entropy"
+      ],
+      "seeds": [
+        42,
+        7,
+        123
+      ],
+      "scores": [
+        0.9290555219393882,
+        0.929778714655486,
+        0.9258240902501275
+      ],
+      "mean_macro_f1": 0.9282194422816672,
+      "sd_macro_f1": 0.002105714948041519,
+      "mean_preprocess_ms": 1.4528683333386045,
+      "recall_natural": 0.9123584441161988,
+      "recall_agricultural": 0.9461077844311377,
+      "recall_urbanised": 0.9600225225225225,
+      "paired_delta": [
+        0.06639032389338173,
+        0.10949977746725437,
+        0.10094944367143821
+      ],
+      "mean_paired_delta": 0.09227984834402476,
+      "advances": true
+    },
+    {
+      "experiment": "E10",
+      "features": [
+        "exg",
+        "sobel",
+        "local_std",
+        "gabor",
+        "saturation",
+        "green_red",
+        "entropy"
+      ],
+      "seeds": [
+        42,
+        7,
+        123
+      ],
+      "scores": [
+        0.9270736939532203,
+        0.9245403950330132,
+        0.9287233248229739
+      ],
+      "mean_macro_f1": 0.9267791379364025,
+      "sd_macro_f1": 0.0021069641293144643,
+      "mean_preprocess_ms": 8.139596666630192,
+      "recall_natural": 0.9258165107500411,
+      "recall_agricultural": 0.9313373253493014,
+      "recall_urbanised": 0.9431306306306307,
+      "paired_delta": [
+        0.06440849590721376,
+        0.10426145784478158,
+        0.10384867824428468
+      ],
+      "mean_paired_delta": 0.09083954399876,
+      "advances": true
+    },
+    {
+      "experiment": "E12-without-entropy",
+      "features": [
+        "exg",
+        "sobel",
+        "local_std",
+        "gabor",
+        "saturation",
+        "green_red"
+      ],
+      "seeds": [
+        42,
+        7,
+        123
+      ],
+      "scores": [
+        0.9295105496239153,
+        0.9157465149461775,
+        0.9313915268669745
+      ],
+      "mean_macro_f1": 0.9255495304790226,
+      "sd_macro_f1": 0.008541595518410213,
+      "mean_preprocess_ms": 7.030595000014728,
+      "recall_natural": 0.9269653700968323,
+      "recall_agricultural": 0.9377245508982037,
+      "recall_urbanised": 0.9352477477477478,
+      "paired_delta": [
+        0.06684535157790883,
+        0.0954675777579459,
+        0.10651688028828521
+      ],
+      "mean_paired_delta": 0.08960993654137998,
+      "advances": true
+    }
+  ],
+  "ablation_parent": "E10",
+  "ablation_results": [
+    {
+      "removed": "exg",
+      "result": "E12-without-exg"
+    },
+    {
+      "removed": "sobel",
+      "result": "E12-without-sobel"
+    },
+    {
+      "removed": "local_std",
+      "result": "E12-without-local_std"
+    },
+    {
+      "removed": "gabor",
+      "result": "E12-without-gabor"
+    },
+    {
+      "removed": "saturation",
+      "result": "E12-without-saturation"
+    },
+    {
+      "removed": "green_red",
+      "result": "E12-without-green_red"
+    },
+    {
+      "removed": "entropy",
+      "result": "E12-without-entropy"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "experiment": "E00",
+  "model": "CNN",
+  "architecture": "small",
+  "phase": "augmented",
+  "features": [],
+  "seed": 123,
+  "training_examples": 18900,
+  "hypothesis": "Matched flips and rotations test robustness of the feature effect. RGB preserves color and spatial structure as the control.",
+  "batch_size": 64,
+  "max_epochs": 20,
+  "patience": 4,
+  "class_weight": [
+    0.6685059422750425,
+    1.6389177939646202,
+    1.1186079545454546
+  ],
+  "augmentation": true,
+  "optimizer": "Adam",
+  "learning_rate": 0.001
+}

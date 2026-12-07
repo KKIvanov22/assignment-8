@@ -1,0 +1,96 @@
+{
+  "experiment": "E00",
+  "model": "ViT",
+  "architecture": "vit",
+  "phase": "transfer",
+  "features": [],
+  "seed": 42,
+  "training_examples": 18900,
+  "hypothesis": "vit may learn complementary spatial representations. Check the same inputs against its RGB control. RGB preserves color and spatial structure as the control.",
+  "batch_size": 64,
+  "max_epochs": 20,
+  "patience": 4,
+  "class_weight": [
+    0.6685059422750425,
+    1.6389177939646202,
+    1.1186079545454546
+  ],
+  "augmentation": false,
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "accuracy": 0.9037037037037037,
+  "macro_f1": 0.8958420784412233,
+  "recall_natural": 0.8838010832102413,
+  "recall_agricultural": 0.8766467065868263,
+  "recall_urbanised": 0.9569256756756757,
+  "classification_report": {
+    "Natural": {
+      "precision": 0.9502382212811011,
+      "recall": 0.8838010832102413,
+      "f1-score": 0.9158163265306123,
+      "support": 2031.0
+    },
+    "Agricultural": {
+      "precision": 0.8224719101123595,
+      "recall": 0.8766467065868263,
+      "f1-score": 0.8486956521739131,
+      "support": 835.0
+    },
+    "Urbanised": {
+      "precision": 0.8914240755310779,
+      "recall": 0.9569256756756757,
+      "f1-score": 0.9230142566191446,
+      "support": 1184.0
+    },
+    "accuracy": 0.9037037037037037,
+    "macro avg": {
+      "precision": 0.8880447356415129,
+      "recall": 0.9057911551575811,
+      "f1-score": 0.8958420784412233,
+      "support": 4050.0
+    },
+    "weighted avg": {
+      "precision": 0.9067022167393909,
+      "recall": 0.9037037037037037,
+      "f1-score": 0.9040821502681378,
+      "support": 4050.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      1795,
+      133,
+      103
+    ],
+    [
+      68,
+      732,
+      35
+    ],
+    [
+      26,
+      25,
+      1133
+    ]
+  ],
+  "original_class_accuracy": {
+    "AnnualCrop": 0.9456521739130435,
+    "Forest": 0.9830148619957537,
+    "HerbaceousVegetation": 0.831353919239905,
+    "Highway": 0.9030470914127424,
+    "Industrial": 0.997275204359673,
+    "Pasture": 0.8698412698412699,
+    "PermanentCrop": 0.792,
+    "Residential": 0.9671052631578947,
+    "River": 0.7310704960835509,
+    "SeaLake": 0.9705215419501134
+  },
+  "preprocess_ms": 0.0740099998893129,
+  "inference_ms": 10.671269999920696,
+  "train_seconds": 182.09761270000035,
+  "model_mb": 0.741139,
+  "parameters": 50499,
+  "epochs": 20,
+  "best_loss_epoch": 16,
+  "run_id": "cnn-transfer-vit-E00-42"
+}

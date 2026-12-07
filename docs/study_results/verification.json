@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "split": {
+    "train": 18900,
+    "validation": 4050,
+    "test": 4050
+  },
+  "run_count": 69,
+  "test_samples": 4050,
+  "bulgarian_samples": 24,
+  "browser_fixtures": 6,
+  "feature_unit_tests": 6,
+  "notebook_code_cells": 10,
+  "checkpoint_sha256": "a1d51a202f885b82b6767179002898b089d35023294a9ce31f3f108fa1679067"
+}

@@ -1,0 +1,13 @@
+sample_id,original_class,group,split,prediction,confidence
+EuroSAT_RGB/Highway/Highway_1348.jpg,Highway,2,test,0,0.500834
+EuroSAT_RGB/Highway/Highway_1738.jpg,Highway,2,test,0,0.7410371
+EuroSAT_RGB/PermanentCrop/PermanentCrop_722.jpg,PermanentCrop,1,test,0,0.9806779
+EuroSAT_RGB/River/River_828.jpg,River,0,test,1,0.6462618
+EuroSAT_RGB/HerbaceousVegetation/HerbaceousVegetation_207.jpg,HerbaceousVegetation,0,test,2,0.58499205
+EuroSAT_RGB/AnnualCrop/AnnualCrop_1391.jpg,AnnualCrop,1,test,0,0.5569547
+EuroSAT_RGB/PermanentCrop/PermanentCrop_523.jpg,PermanentCrop,1,test,0,0.64013755
+EuroSAT_RGB/River/River_2445.jpg,River,0,test,2,0.6066155
+EuroSAT_RGB/Highway/Highway_2213.jpg,Highway,2,test,0,0.81096476
+EuroSAT_RGB/PermanentCrop/PermanentCrop_441.jpg,PermanentCrop,1,test,0,0.627362
+EuroSAT_RGB/River/River_1262.jpg,River,0,test,1,0.6839009
+EuroSAT_RGB/River/River_93.jpg,River,0,test,1,0.96497124

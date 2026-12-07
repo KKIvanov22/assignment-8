@@ -1,0 +1,21 @@
+{
+  "experiment": "E00",
+  "model": "CNN",
+  "architecture": "yolo",
+  "phase": "transfer",
+  "features": [],
+  "seed": 42,
+  "training_examples": 18900,
+  "hypothesis": "yolo may learn complementary spatial representations. Check the same inputs against its RGB control. RGB preserves color and spatial structure as the control.",
+  "batch_size": 64,
+  "max_epochs": 20,
+  "patience": 4,
+  "class_weight": [
+    0.6685059422750425,
+    1.6389177939646202,
+    1.1186079545454546
+  ],
+  "augmentation": false,
+  "optimizer": "Adam",
+  "learning_rate": 0.001
+}

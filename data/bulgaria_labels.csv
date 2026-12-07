@@ -1,0 +1,25 @@
+tile_id,latitude,longitude,label,location
+N01,42.1488,23.6015,Natural,Rila forest west of Borovets
+N02,42.0968,23.3066,Natural,Rila Monastery mountainside
+N03,41.7436,23.4314,Natural,Pirin above Banderitsa
+N04,41.6713,24.2558,Natural,Western Rhodopes forest near Dospat
+N05,42.4564,23.5913,Natural,Iskar Reservoir
+N06,42.2495,24.1183,Natural,Forest east of Batak Reservoir
+N07,42.5980,24.9300,Natural,Central Balkan slopes
+N08,42.42333,27.39139,Natural,Mandra Reservoir
+A01,42.2147,24.9028,Agricultural,Thracian Plain near Manole
+A02,42.1523,24.9964,Agricultural,Fields north of Sadovo
+A03,42.2522,25.8096,Agricultural,Fields south of Radnevo
+A04,42.1970,25.0930,Agricultural,Fields north of Popovitsa
+A05,43.6089,27.8650,Agricultural,Dobrudja fields north of Dobrich
+A06,43.4520,28.1560,Agricultural,Dobrudja fields inland from Kavarna
+A07,43.7530,27.8430,Agricultural,Dobrudja fields near Spasovo
+A08,43.4161,27.6045,Agricultural,Fields north of Suvorovo
+U01,42.6966,23.3239,Urbanised,Central Sofia
+U02,42.6506,23.3411,Urbanised,Sofia Studentski Grad
+U03,42.1452,24.7453,Urbanised,Central Plovdiv
+U04,42.1139,24.7551,Urbanised,Southern Plovdiv
+U05,43.2135,27.9095,Urbanised,Central Varna
+U06,42.5079,27.4708,Urbanised,Burgas residential area
+U07,43.8422,25.9566,Urbanised,Central Ruse
+U08,42.4245,25.6301,Urbanised,Central Stara Zagora

@@ -1,0 +1,95 @@
+{
+  "experiment": "E09",
+  "model": "SVM",
+  "phase": "screen",
+  "features": [
+    "exg",
+    "sobel",
+    "local_std",
+    "gabor"
+  ],
+  "extra_descriptors": [],
+  "seed": 42,
+  "training_examples": 6000,
+  "hypothesis": "Adding periodic structure improves the vegetation/edge/texture combination.",
+  "class_weight": {
+    "0": 0.6685059422750425,
+    "1": 1.6389177939646202,
+    "2": 1.1186079545454546
+  },
+  "kernel": "rbf",
+  "C": 1,
+  "gamma": "scale",
+  "accuracy": 0.8750617283950617,
+  "macro_f1": 0.8671163212141805,
+  "recall_natural": 0.8660758247168883,
+  "recall_agricultural": 0.8994011976047904,
+  "recall_urbanised": 0.8733108108108109,
+  "classification_report": {
+    "Natural": {
+      "precision": 0.9292128895932382,
+      "recall": 0.8660758247168883,
+      "f1-score": 0.8965341488277269,
+      "support": 2031.0
+    },
+    "Agricultural": {
+      "precision": 0.778238341968912,
+      "recall": 0.8994011976047904,
+      "f1-score": 0.8344444444444444,
+      "support": 835.0
+    },
+    "Urbanised": {
+      "precision": 0.8674496644295302,
+      "recall": 0.8733108108108109,
+      "f1-score": 0.8703703703703703,
+      "support": 1184.0
+    },
+    "accuracy": 0.8750617283950617,
+    "macro avg": {
+      "precision": 0.8583002986638935,
+      "recall": 0.8795959443774964,
+      "f1-score": 0.8671163212141805,
+      "support": 4050.0
+    },
+    "weighted avg": {
+      "precision": 0.8800298264178943,
+      "recall": 0.8750617283950617,
+      "f1-score": 0.8760840705922821,
+      "support": 4050.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      1759,
+      141,
+      131
+    ],
+    [
+      57,
+      751,
+      27
+    ],
+    [
+      77,
+      73,
+      1034
+    ]
+  ],
+  "original_class_accuracy": {
+    "AnnualCrop": 0.9173913043478261,
+    "Forest": 1.0,
+    "HerbaceousVegetation": 0.7387173396674585,
+    "Highway": 0.5955678670360111,
+    "Industrial": 0.9945504087193461,
+    "Pasture": 0.9206349206349206,
+    "PermanentCrop": 0.8773333333333333,
+    "Residential": 0.9956140350877193,
+    "River": 0.6501305483028721,
+    "SeaLake": 0.9931972789115646
+  },
+  "preprocess_ms": 4.224134999981288,
+  "inference_ms": 4.61526500000673,
+  "train_seconds": 0.6579837999997835,
+  "model_mb": 1.126642,
+  "parameters": null
+}

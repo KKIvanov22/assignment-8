@@ -1,0 +1,92 @@
+{
+  "experiment": "E01",
+  "model": "SVM",
+  "phase": "screen",
+  "features": [
+    "exg"
+  ],
+  "extra_descriptors": [],
+  "seed": 42,
+  "training_examples": 6000,
+  "hypothesis": "Excess Green improves vegetation-rich tiles and separates built surfaces.",
+  "class_weight": {
+    "0": 0.6685059422750425,
+    "1": 1.6389177939646202,
+    "2": 1.1186079545454546
+  },
+  "kernel": "rbf",
+  "C": 1,
+  "gamma": "scale",
+  "accuracy": 0.8520987654320987,
+  "macro_f1": 0.8428112351382916,
+  "recall_natural": 0.8355489906450024,
+  "recall_agricultural": 0.8694610778443114,
+  "recall_urbanised": 0.8682432432432432,
+  "classification_report": {
+    "Natural": {
+      "precision": 0.9288451012588944,
+      "recall": 0.8355489906450024,
+      "f1-score": 0.8797304302747537,
+      "support": 2031.0
+    },
+    "Agricultural": {
+      "precision": 0.7531120331950207,
+      "recall": 0.8694610778443114,
+      "f1-score": 0.8071150639244025,
+      "support": 835.0
+    },
+    "Urbanised": {
+      "precision": 0.8165210484511517,
+      "recall": 0.8682432432432432,
+      "f1-score": 0.8415882112157184,
+      "support": 1184.0
+    },
+    "accuracy": 0.8520987654320987,
+    "macro avg": {
+      "precision": 0.8328260609683557,
+      "recall": 0.8577511039108524,
+      "f1-score": 0.8428112351382916,
+      "support": 4050.0
+    },
+    "weighted avg": {
+      "precision": 0.8597762641335359,
+      "recall": 0.8520987654320987,
+      "f1-score": 0.8536084010726696,
+      "support": 4050.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      1697,
+      146,
+      188
+    ],
+    [
+      66,
+      726,
+      43
+    ],
+    [
+      64,
+      92,
+      1028
+    ]
+  ],
+  "original_class_accuracy": {
+    "AnnualCrop": 0.9173913043478261,
+    "Forest": 1.0,
+    "HerbaceousVegetation": 0.7173396674584323,
+    "Highway": 0.6204986149584487,
+    "Industrial": 0.9945504087193461,
+    "Pasture": 0.8888888888888888,
+    "PermanentCrop": 0.8106666666666666,
+    "Residential": 0.9627192982456141,
+    "River": 0.5509138381201044,
+    "SeaLake": 0.981859410430839
+  },
+  "preprocess_ms": 2.1031699999639386,
+  "inference_ms": 3.4354799999391616,
+  "train_seconds": 0.8979942000000847,
+  "model_mb": 0.643586,
+  "parameters": null
+}

@@ -1,0 +1,96 @@
+{
+  "experiment": "E00",
+  "model": "CNN",
+  "architecture": "small",
+  "phase": "augmented",
+  "features": [],
+  "seed": 7,
+  "training_examples": 18900,
+  "hypothesis": "Matched flips and rotations test robustness of the feature effect. RGB preserves color and spatial structure as the control.",
+  "batch_size": 64,
+  "max_epochs": 20,
+  "patience": 4,
+  "class_weight": [
+    0.6685059422750425,
+    1.6389177939646202,
+    1.1186079545454546
+  ],
+  "augmentation": true,
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "accuracy": 0.8577777777777778,
+  "macro_f1": 0.8478789181372394,
+  "recall_natural": 0.8636139832594781,
+  "recall_agricultural": 0.859880239520958,
+  "recall_urbanised": 0.8462837837837838,
+  "classification_report": {
+    "Natural": {
+      "precision": 0.9017994858611825,
+      "recall": 0.8636139832594781,
+      "f1-score": 0.8822937625754527,
+      "support": 2031.0
+    },
+    "Agricultural": {
+      "precision": 0.7565858798735511,
+      "recall": 0.859880239520958,
+      "f1-score": 0.804932735426009,
+      "support": 835.0
+    },
+    "Urbanised": {
+      "precision": 0.8667820069204152,
+      "recall": 0.8462837837837838,
+      "f1-score": 0.8564102564102564,
+      "support": 1184.0
+    },
+    "accuracy": 0.8577777777777778,
+    "macro avg": {
+      "precision": 0.8417224575517163,
+      "recall": 0.85659266885474,
+      "f1-score": 0.8478789181372394,
+      "support": 4050.0
+    },
+    "weighted avg": {
+      "precision": 0.8616231757215428,
+      "recall": 0.8577777777777778,
+      "f1-score": 0.8587770887558533,
+      "support": 4050.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      1754,
+      150,
+      127
+    ],
+    [
+      90,
+      718,
+      27
+    ],
+    [
+      101,
+      81,
+      1002
+    ]
+  ],
+  "original_class_accuracy": {
+    "AnnualCrop": 0.8956521739130435,
+    "Forest": 1.0,
+    "HerbaceousVegetation": 0.6128266033254157,
+    "Highway": 0.5069252077562327,
+    "Industrial": 0.9945504087193461,
+    "Pasture": 0.9428571428571428,
+    "PermanentCrop": 0.816,
+    "Residential": 0.9956140350877193,
+    "River": 0.7571801566579635,
+    "SeaLake": 0.9931972789115646
+  },
+  "preprocess_ms": 0.07365500005107606,
+  "inference_ms": 3.9001199998892844,
+  "train_seconds": 82.27018839999982,
+  "model_mb": 0.355601,
+  "parameters": 25763,
+  "epochs": 19,
+  "best_loss_epoch": 15,
+  "run_id": "cnn-augmented-small-E00-7"
+}

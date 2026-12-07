@@ -1,0 +1,93 @@
+{
+  "experiment": "SVM-combined",
+  "model": "SVM",
+  "phase": "screen",
+  "features": [],
+  "extra_descriptors": [
+    "LBP",
+    "Gabor directions"
+  ],
+  "seed": 42,
+  "training_examples": 6000,
+  "hypothesis": "The two best descriptor additions provide complementary information.",
+  "class_weight": {
+    "0": 0.6685059422750425,
+    "1": 1.6389177939646202,
+    "2": 1.1186079545454546
+  },
+  "kernel": "rbf",
+  "C": 1,
+  "gamma": "scale",
+  "accuracy": 0.8928395061728395,
+  "macro_f1": 0.8851385270000773,
+  "recall_natural": 0.8818316100443131,
+  "recall_agricultural": 0.9161676646706587,
+  "recall_urbanised": 0.8952702702702703,
+  "classification_report": {
+    "Natural": {
+      "precision": 0.9486228813559322,
+      "recall": 0.8818316100443131,
+      "f1-score": 0.914008675682572,
+      "support": 2031.0
+    },
+    "Agricultural": {
+      "precision": 0.8010471204188482,
+      "recall": 0.9161676646706587,
+      "f1-score": 0.8547486033519553,
+      "support": 835.0
+    },
+    "Urbanised": {
+      "precision": 0.8782104391052196,
+      "recall": 0.8952702702702703,
+      "f1-score": 0.8866583019657047,
+      "support": 1184.0
+    },
+    "accuracy": 0.8928395061728395,
+    "macro avg": {
+      "precision": 0.8759601469599999,
+      "recall": 0.8977565149950807,
+      "f1-score": 0.8851385270000773,
+      "support": 4050.0
+    },
+    "weighted avg": {
+      "precision": 0.8976119944405473,
+      "recall": 0.8928395061728395,
+      "f1-score": 0.8937950947253286,
+      "support": 4050.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      1791,
+      119,
+      121
+    ],
+    [
+      44,
+      765,
+      26
+    ],
+    [
+      53,
+      71,
+      1060
+    ]
+  ],
+  "original_class_accuracy": {
+    "AnnualCrop": 0.9347826086956522,
+    "Forest": 0.9978768577494692,
+    "HerbaceousVegetation": 0.7505938242280285,
+    "Highway": 0.6842105263157895,
+    "Industrial": 0.9863760217983651,
+    "Pasture": 0.9682539682539683,
+    "PermanentCrop": 0.8933333333333333,
+    "Residential": 0.9890350877192983,
+    "River": 0.6866840731070496,
+    "SeaLake": 0.9909297052154195
+  },
+  "preprocess_ms": 5.502000000024054,
+  "inference_ms": 5.926605000036034,
+  "train_seconds": 0.5748406999996405,
+  "model_mb": 0.866306,
+  "parameters": null
+}

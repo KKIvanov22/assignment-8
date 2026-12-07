@@ -1,0 +1,14 @@
+keras==3.11.3
+numpy==2.2.6
+scipy==1.15.3
+scikit-learn==1.7.2
+scikit-image==0.25.2
+opencv-python-headless==4.12.0.88
+pandas==2.3.2
+matplotlib==3.10.6
+pillow==11.3.0
+joblib==1.5.2
+ipykernel==6.30.1
+nbconvert==7.16.6
+pytest==8.4.2
+pydot==3.0.4

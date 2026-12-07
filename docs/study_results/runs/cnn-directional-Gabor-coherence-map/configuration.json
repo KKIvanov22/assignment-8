@@ -1,0 +1,21 @@
+{
+  "experiment": "Gabor-coherence-map",
+  "model": "CNN",
+  "architecture": "small",
+  "phase": "directional",
+  "features": [
+    "Gabor-coherence-map"
+  ],
+  "seed": 42,
+  "training_examples": 18900,
+  "hypothesis": "The ratio of maximum to summed direction energies may expose regular crop patterns.",
+  "batch_size": 64,
+  "patience": 4,
+  "max_epochs": 20,
+  "class_weight": [
+    0.6685059422750425,
+    1.6389177939646202,
+    1.1186079545454546
+  ],
+  "augmentation": false
+}

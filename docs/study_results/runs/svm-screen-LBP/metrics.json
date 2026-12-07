@@ -1,0 +1,92 @@
+{
+  "experiment": "LBP",
+  "model": "SVM",
+  "phase": "screen",
+  "features": [],
+  "extra_descriptors": [
+    "LBP"
+  ],
+  "seed": 42,
+  "training_examples": 6000,
+  "hypothesis": "Local binary texture separates surfaces with different fine-scale structure.",
+  "class_weight": {
+    "0": 0.6685059422750425,
+    "1": 1.6389177939646202,
+    "2": 1.1186079545454546
+  },
+  "kernel": "rbf",
+  "C": 1,
+  "gamma": "scale",
+  "accuracy": 0.8790123456790123,
+  "macro_f1": 0.8714255521352872,
+  "recall_natural": 0.8616445100935499,
+  "recall_agricultural": 0.9209580838323354,
+  "recall_urbanised": 0.879222972972973,
+  "classification_report": {
+    "Natural": {
+      "precision": 0.9454349000540249,
+      "recall": 0.8616445100935499,
+      "f1-score": 0.9015971148892323,
+      "support": 2031.0
+    },
+    "Agricultural": {
+      "precision": 0.7759838546922301,
+      "recall": 0.9209580838323354,
+      "f1-score": 0.8422782037239869,
+      "support": 835.0
+    },
+    "Urbanised": {
+      "precision": 0.8617549668874173,
+      "recall": 0.879222972972973,
+      "f1-score": 0.8704013377926422,
+      "support": 1184.0
+    },
+    "accuracy": 0.8790123456790123,
+    "macro avg": {
+      "precision": 0.8610579072112241,
+      "recall": 0.887275188966286,
+      "f1-score": 0.8714255521352872,
+      "support": 4050.0
+    },
+    "weighted avg": {
+      "precision": 0.8860352299931946,
+      "recall": 0.8790123456790123,
+      "f1-score": 0.8802472159002588,
+      "support": 4050.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      1750,
+      138,
+      143
+    ],
+    [
+      42,
+      769,
+      24
+    ],
+    [
+      59,
+      84,
+      1041
+    ]
+  ],
+  "original_class_accuracy": {
+    "AnnualCrop": 0.9456521739130435,
+    "Forest": 1.0,
+    "HerbaceousVegetation": 0.6817102137767221,
+    "Highway": 0.6398891966759003,
+    "Industrial": 0.9945504087193461,
+    "Pasture": 0.9650793650793651,
+    "PermanentCrop": 0.8906666666666667,
+    "Residential": 0.9758771929824561,
+    "River": 0.6579634464751958,
+    "SeaLake": 0.9886621315192744
+  },
+  "preprocess_ms": 0.7445349999215978,
+  "inference_ms": 1.0735249999243024,
+  "train_seconds": 0.523161699999946,
+  "model_mb": 0.469633,
+  "parameters": null
+}

@@ -1,0 +1,20 @@
+{
+  "experiment": "E05",
+  "model": "SVM",
+  "phase": "screen",
+  "features": [
+    "saturation"
+  ],
+  "extra_descriptors": [],
+  "seed": 42,
+  "training_examples": 6000,
+  "hypothesis": "Saturation separates low-color built surfaces from vivid landscapes.",
+  "class_weight": {
+    "0": 0.6685059422750425,
+    "1": 1.6389177939646202,
+    "2": 1.1186079545454546
+  },
+  "kernel": "rbf",
+  "C": 1,
+  "gamma": "scale"
+}

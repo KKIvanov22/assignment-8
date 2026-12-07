@@ -1,0 +1,32 @@
+{
+  "python": "3.12.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "versions": {
+    "keras": "3.11.3",
+    "torch": "2.8.0+cu128",
+    "scikit-learn": "1.7.2",
+    "numpy": "2.2.6",
+    "opencv-python-headless": "4.12.0.88",
+    "scipy": "1.15.3",
+    "scikit-image": "0.25.2"
+  },
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch_cuda": "12.8",
+  "archive_sha256": "b4f5b234ecb7d7ff9c6cddb046543b4717c53fd6e9815be6c0e80cc614f51b90",
+  "manifest_sha256": "f70ef32cd61ff23572d8917864b51181eb2c809096142c77998f7ad5f7f59cd8",
+  "source_sha256": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "audit.py": "5064e3295f512585fbbd3a7817ac33fdebea41ce6dd2f7d609c150bd880a77ff",
+    "bulgaria.py": "4f6a017101a8c125debd5f5d860a13c73248452d922cec5fb94cbdb05dd76227",
+    "cache.py": "313a1cfa4760a7c91c699dd7ddd60a03c4378c1c49bd5f32fa24b51f3d0e965c",
+    "cnn_study.py": "170217a7b822bd7b86cfeb5eeb192e9ea6b19038ad3fdcd392420d9d63d52906",
+    "data.py": "c71c6972b34b28cb12fc28529452efef83784ec471710ea5deebb93f44e10e38",
+    "features.py": "fc3834f80826cb6587279f4320bbb0b74d118bc6b3585b54d9af3ac261b7f7ae",
+    "models.py": "fc7ddfb5d6ee12bb0c8f5f4b232fa5b049f1a9863e6cf93fafbb40a4ca29e00f",
+    "plots.py": "a2fb0a0941edd6fce485a5b1722595f03b9c1513cc6c69d89fee1334cfc5405d",
+    "prepare.py": "905648ef384a1b77b0a3eceb2334f80b19ecd730e51c9cfe2b0eff429d04fb94",
+    "protocol.py": "000ee7336d7b3011a0ec01c6ea5989cca16d1884b66035688800fe6b07ec2d93",
+    "svm_study.py": "82574e6acdd63d582b1b360636df3b05555a2957c6456e1da046cc7a8abd98dd",
+    "tf_export.py": "8251c1ce539fbefa7ede69907256b863947fb45de8875f0fedac1a36dd55df02"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "experiment": "E12-without-local_std",
+  "model": "SVM",
+  "phase": "screen",
+  "features": [
+    "exg",
+    "sobel",
+    "gabor",
+    "saturation",
+    "green_red",
+    "entropy"
+  ],
+  "extra_descriptors": [],
+  "seed": 42,
+  "training_examples": 6000,
+  "hypothesis": "Removing a redundant filter preserves quality and lowers preprocessing cost.",
+  "class_weight": {
+    "0": 0.6685059422750425,
+    "1": 1.6389177939646202,
+    "2": 1.1186079545454546
+  },
+  "kernel": "rbf",
+  "C": 1,
+  "gamma": "scale",
+  "accuracy": 0.8841975308641975,
+  "macro_f1": 0.8762249346798988,
+  "recall_natural": 0.8769079271294928,
+  "recall_agricultural": 0.9125748502994012,
+  "recall_urbanised": 0.8766891891891891,
+  "classification_report": {
+    "Natural": {
+      "precision": 0.9358906988964792,
+      "recall": 0.8769079271294928,
+      "f1-score": 0.9054397559735639,
+      "support": 2031.0
+    },
+    "Agricultural": {
+      "precision": 0.7823408624229979,
+      "recall": 0.9125748502994012,
+      "f1-score": 0.8424543946932007,
+      "support": 835.0
+    },
+    "Urbanised": {
+      "precision": 0.8849104859335039,
+      "recall": 0.8766891891891891,
+      "f1-score": 0.8807806533729317,
+      "support": 1184.0
+    },
+    "accuracy": 0.8841975308641975,
+    "macro avg": {
+      "precision": 0.8677140157509937,
+      "recall": 0.8887239888726944,
+      "f1-score": 0.8762249346798988,
+      "support": 4050.0
+    },
+    "weighted avg": {
+      "precision": 0.8893290481301782,
+      "recall": 0.8841975308641975,
+      "f1-score": 0.8852449030974523,
+      "support": 4050.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      1781,
+      136,
+      114
+    ],
+    [
+      52,
+      762,
+      21
+    ],
+    [
+      70,
+      76,
+      1038
+    ]
+  ],
+  "original_class_accuracy": {
+    "AnnualCrop": 0.9239130434782609,
+    "Forest": 1.0,
+    "HerbaceousVegetation": 0.7790973871733967,
+    "Highway": 0.6121883656509696,
+    "Industrial": 0.9945504087193461,
+    "Pasture": 0.9142857142857143,
+    "PermanentCrop": 0.8986666666666666,
+    "Residential": 0.9912280701754386,
+    "River": 0.6684073107049608,
+    "SeaLake": 0.9931972789115646
+  },
+  "preprocess_ms": 4.925649999995585,
+  "inference_ms": 5.331295000041791,
+  "train_seconds": 0.6575010999999904,
+  "model_mb": 1.495449,
+  "parameters": null
+}

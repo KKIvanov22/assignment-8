@@ -1,0 +1,20 @@
+{
+  "experiment": "GLCM",
+  "model": "SVM",
+  "phase": "screen",
+  "features": [],
+  "extra_descriptors": [
+    "GLCM"
+  ],
+  "seed": 42,
+  "training_examples": 6000,
+  "hypothesis": "Gray-level dependence separates coarse and smooth surfaces.",
+  "class_weight": {
+    "0": 0.6685059422750425,
+    "1": 1.6389177939646202,
+    "2": 1.1186079545454546
+  },
+  "kernel": "rbf",
+  "C": 1,
+  "gamma": "scale"
+}

@@ -1,0 +1,92 @@
+{
+  "experiment": "E03",
+  "model": "SVM",
+  "phase": "screen",
+  "features": [
+    "local_std"
+  ],
+  "extra_descriptors": [],
+  "seed": 42,
+  "training_examples": 6000,
+  "hypothesis": "Local variance separates smooth water and dense built texture.",
+  "class_weight": {
+    "0": 0.6685059422750425,
+    "1": 1.6389177939646202,
+    "2": 1.1186079545454546
+  },
+  "kernel": "rbf",
+  "C": 1,
+  "gamma": "scale",
+  "accuracy": 0.8483950617283951,
+  "macro_f1": 0.8385504109072935,
+  "recall_natural": 0.8385032003938946,
+  "recall_agricultural": 0.8670658682634731,
+  "recall_urbanised": 0.8521959459459459,
+  "classification_report": {
+    "Natural": {
+      "precision": 0.9121585431173005,
+      "recall": 0.8385032003938946,
+      "f1-score": 0.8737814263724987,
+      "support": 2031.0
+    },
+    "Agricultural": {
+      "precision": 0.7261785356068204,
+      "recall": 0.8670658682634731,
+      "f1-score": 0.7903930131004366,
+      "support": 835.0
+    },
+    "Urbanised": {
+      "precision": 0.8507588532883642,
+      "recall": 0.8521959459459459,
+      "f1-score": 0.8514767932489451,
+      "support": 1184.0
+    },
+    "accuracy": 0.8483950617283951,
+    "macro avg": {
+      "precision": 0.8296986440041617,
+      "recall": 0.8525883382011045,
+      "f1-score": 0.8385504109072935,
+      "support": 4050.0
+    },
+    "weighted avg": {
+      "precision": 0.8558645828632976,
+      "recall": 0.8483950617283951,
+      "f1-score": 0.8500683373106568,
+      "support": 4050.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      1703,
+      179,
+      149
+    ],
+    [
+      83,
+      724,
+      28
+    ],
+    [
+      81,
+      94,
+      1009
+    ]
+  ],
+  "original_class_accuracy": {
+    "AnnualCrop": 0.9152173913043479,
+    "Forest": 1.0,
+    "HerbaceousVegetation": 0.6318289786223278,
+    "Highway": 0.5373961218836565,
+    "Industrial": 0.9945504087193461,
+    "Pasture": 0.9111111111111111,
+    "PermanentCrop": 0.808,
+    "Residential": 0.9868421052631579,
+    "River": 0.6527415143603134,
+    "SeaLake": 0.9727891156462585
+  },
+  "preprocess_ms": 0.6984300000794974,
+  "inference_ms": 1.1673250000285407,
+  "train_seconds": 0.8800845999999183,
+  "model_mb": 0.590862,
+  "parameters": null
+}

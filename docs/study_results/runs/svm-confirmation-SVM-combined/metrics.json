@@ -1,0 +1,93 @@
+{
+  "experiment": "SVM-combined",
+  "model": "SVM",
+  "phase": "confirmation",
+  "features": [],
+  "extra_descriptors": [
+    "LBP",
+    "Gabor directions"
+  ],
+  "seed": 42,
+  "training_examples": 18900,
+  "hypothesis": "The two best descriptor additions provide complementary information.",
+  "class_weight": {
+    "0": 0.6685059422750425,
+    "1": 1.6389177939646202,
+    "2": 1.1186079545454546
+  },
+  "kernel": "rbf",
+  "C": 1,
+  "gamma": "scale",
+  "accuracy": 0.9160493827160494,
+  "macro_f1": 0.9099663991785404,
+  "recall_natural": 0.9005416051206302,
+  "recall_agricultural": 0.9449101796407186,
+  "recall_urbanised": 0.9222972972972973,
+  "classification_report": {
+    "Natural": {
+      "precision": 0.9661912308505018,
+      "recall": 0.9005416051206302,
+      "f1-score": 0.9322120285423038,
+      "support": 2031.0
+    },
+    "Agricultural": {
+      "precision": 0.8322784810126582,
+      "recall": 0.9449101796407186,
+      "f1-score": 0.8850252383623107,
+      "support": 835.0
+    },
+    "Urbanised": {
+      "precision": 0.9032258064516129,
+      "recall": 0.9222972972972973,
+      "f1-score": 0.9126619306310071,
+      "support": 1184.0
+    },
+    "accuracy": 0.9160493827160494,
+    "macro avg": {
+      "precision": 0.900565172771591,
+      "recall": 0.922583027352882,
+      "f1-score": 0.9099663991785404,
+      "support": 4050.0
+    },
+    "weighted avg": {
+      "precision": 0.9201743892201601,
+      "recall": 0.9160493827160494,
+      "f1-score": 0.9167680073750768,
+      "support": 4050.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      1829,
+      103,
+      99
+    ],
+    [
+      28,
+      789,
+      18
+    ],
+    [
+      36,
+      56,
+      1092
+    ]
+  ],
+  "original_class_accuracy": {
+    "AnnualCrop": 0.9586956521739131,
+    "Forest": 1.0,
+    "HerbaceousVegetation": 0.8004750593824228,
+    "Highway": 0.7562326869806094,
+    "Industrial": 0.9918256130790191,
+    "Pasture": 0.9619047619047619,
+    "PermanentCrop": 0.928,
+    "Residential": 0.9978070175438597,
+    "River": 0.7362924281984334,
+    "SeaLake": 0.9886621315192744
+  },
+  "preprocess_ms": 5.13776999998754,
+  "inference_ms": 5.791640000006737,
+  "train_seconds": 5.341242799999691,
+  "model_mb": 2.253795,
+  "parameters": null
+}

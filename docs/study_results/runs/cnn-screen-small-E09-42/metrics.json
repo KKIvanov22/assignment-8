@@ -1,0 +1,101 @@
+{
+  "experiment": "E09",
+  "model": "CNN",
+  "architecture": "small",
+  "phase": "screen",
+  "features": [
+    "exg",
+    "sobel",
+    "local_std",
+    "gabor"
+  ],
+  "seed": 42,
+  "training_examples": 18900,
+  "hypothesis": "Adding periodic structure improves the vegetation/edge/texture combination.",
+  "batch_size": 64,
+  "max_epochs": 20,
+  "patience": 4,
+  "class_weight": [
+    0.6685059422750425,
+    1.6389177939646202,
+    1.1186079545454546
+  ],
+  "augmentation": false,
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "accuracy": 0.9269135802469136,
+  "macro_f1": 0.9210911361301154,
+  "recall_natural": 0.9192516001969473,
+  "recall_agricultural": 0.925748502994012,
+  "recall_urbanised": 0.9408783783783784,
+  "classification_report": {
+    "Natural": {
+      "precision": 0.9584188911704312,
+      "recall": 0.9192516001969473,
+      "f1-score": 0.9384267403870319,
+      "support": 2031.0
+    },
+    "Agricultural": {
+      "precision": 0.8588888888888889,
+      "recall": 0.925748502994012,
+      "f1-score": 0.8910662824207493,
+      "support": 835.0
+    },
+    "Urbanised": {
+      "precision": 0.9267886855241264,
+      "recall": 0.9408783783783784,
+      "f1-score": 0.9337803855825649,
+      "support": 1184.0
+    },
+    "accuracy": 0.9269135802469136,
+    "macro avg": {
+      "precision": 0.9146988218611489,
+      "recall": 0.9286261605231125,
+      "f1-score": 0.9210911361301154,
+      "support": 4050.0
+    },
+    "weighted avg": {
+      "precision": 0.9286515540370206,
+      "recall": 0.9269135802469136,
+      "f1-score": 0.9273039585375665,
+      "support": 4050.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      1867,
+      98,
+      66
+    ],
+    [
+      40,
+      773,
+      22
+    ],
+    [
+      41,
+      29,
+      1114
+    ]
+  ],
+  "original_class_accuracy": {
+    "AnnualCrop": 0.941304347826087,
+    "Forest": 1.0,
+    "HerbaceousVegetation": 0.8456057007125891,
+    "Highway": 0.814404432132964,
+    "Industrial": 0.9945504087193461,
+    "Pasture": 0.9111111111111111,
+    "PermanentCrop": 0.9066666666666666,
+    "Residential": 0.9978070175438597,
+    "River": 0.825065274151436,
+    "SeaLake": 0.9909297052154195
+  },
+  "preprocess_ms": 7.738209999888568,
+  "inference_ms": 13.436194999894724,
+  "train_seconds": 180.97142480000002,
+  "model_mb": 0.362513,
+  "parameters": 26339,
+  "epochs": 20,
+  "best_loss_epoch": 19,
+  "run_id": "cnn-screen-small-E09-42"
+}

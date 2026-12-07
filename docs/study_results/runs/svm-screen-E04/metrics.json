@@ -1,0 +1,92 @@
+{
+  "experiment": "E04",
+  "model": "SVM",
+  "phase": "screen",
+  "features": [
+    "gabor"
+  ],
+  "extra_descriptors": [],
+  "seed": 42,
+  "training_examples": 6000,
+  "hypothesis": "Oriented energy separates crop rows and repeated urban structures.",
+  "class_weight": {
+    "0": 0.6685059422750425,
+    "1": 1.6389177939646202,
+    "2": 1.1186079545454546
+  },
+  "kernel": "rbf",
+  "C": 1,
+  "gamma": "scale",
+  "accuracy": 0.8358024691358025,
+  "macro_f1": 0.8263979270568843,
+  "recall_natural": 0.8202855736090596,
+  "recall_agricultural": 0.8622754491017964,
+  "recall_urbanised": 0.84375,
+  "classification_report": {
+    "Natural": {
+      "precision": 0.9074074074074074,
+      "recall": 0.8202855736090596,
+      "f1-score": 0.8616498577708818,
+      "support": 2031.0
+    },
+    "Agricultural": {
+      "precision": 0.7164179104477612,
+      "recall": 0.8622754491017964,
+      "f1-score": 0.782608695652174,
+      "support": 835.0
+    },
+    "Urbanised": {
+      "precision": 0.826302729528536,
+      "recall": 0.84375,
+      "f1-score": 0.8349352277475972,
+      "support": 1184.0
+    },
+    "accuracy": 0.8358024691358025,
+    "macro avg": {
+      "precision": 0.8167093491279015,
+      "recall": 0.842103674236952,
+      "f1-score": 0.8263979270568843,
+      "support": 4050.0
+    },
+    "weighted avg": {
+      "precision": 0.8443199583778055,
+      "recall": 0.8358024691358025,
+      "f1-score": 0.8375438102852794,
+      "support": 4050.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      1666,
+      194,
+      171
+    ],
+    [
+      76,
+      720,
+      39
+    ],
+    [
+      94,
+      91,
+      999
+    ]
+  ],
+  "original_class_accuracy": {
+    "AnnualCrop": 0.9239130434782609,
+    "Forest": 1.0,
+    "HerbaceousVegetation": 0.5415676959619953,
+    "Highway": 0.5346260387811634,
+    "Industrial": 0.9945504087193461,
+    "Pasture": 0.9079365079365079,
+    "PermanentCrop": 0.7866666666666666,
+    "Residential": 0.9671052631578947,
+    "River": 0.6501305483028721,
+    "SeaLake": 0.9795918367346939
+  },
+  "preprocess_ms": 5.546775000016169,
+  "inference_ms": 6.149714999992284,
+  "train_seconds": 0.8217905999999857,
+  "model_mb": 0.61032,
+  "parameters": null
+}

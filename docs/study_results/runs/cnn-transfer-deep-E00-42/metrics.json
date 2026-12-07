@@ -1,0 +1,96 @@
+{
+  "experiment": "E00",
+  "model": "CNN",
+  "architecture": "deep",
+  "phase": "transfer",
+  "features": [],
+  "seed": 42,
+  "training_examples": 18900,
+  "hypothesis": "deep may learn complementary spatial representations. Check the same inputs against its RGB control. RGB preserves color and spatial structure as the control.",
+  "batch_size": 64,
+  "max_epochs": 20,
+  "patience": 4,
+  "class_weight": [
+    0.6685059422750425,
+    1.6389177939646202,
+    1.1186079545454546
+  ],
+  "augmentation": false,
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "accuracy": 0.9241975308641975,
+  "macro_f1": 0.9174638432186571,
+  "recall_natural": 0.9231905465288035,
+  "recall_agricultural": 0.881437125748503,
+  "recall_urbanised": 0.956081081081081,
+  "classification_report": {
+    "Natural": {
+      "precision": 0.9375,
+      "recall": 0.9231905465288035,
+      "f1-score": 0.9302902505581742,
+      "support": 2031.0
+    },
+    "Agricultural": {
+      "precision": 0.8558139534883721,
+      "recall": 0.881437125748503,
+      "f1-score": 0.8684365781710914,
+      "support": 835.0
+    },
+    "Urbanised": {
+      "precision": 0.9512605042016806,
+      "recall": 0.956081081081081,
+      "f1-score": 0.953664700926706,
+      "support": 1184.0
+    },
+    "accuracy": 0.9241975308641975,
+    "macro avg": {
+      "precision": 0.914858152563351,
+      "recall": 0.9202362511194625,
+      "f1-score": 0.9174638432186571,
+      "support": 4050.0
+    },
+    "weighted avg": {
+      "precision": 0.9246813797870569,
+      "recall": 0.9241975308641975,
+      "f1-score": 0.9243711228527736,
+      "support": 4050.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      1875,
+      110,
+      46
+    ],
+    [
+      87,
+      736,
+      12
+    ],
+    [
+      38,
+      14,
+      1132
+    ]
+  ],
+  "original_class_accuracy": {
+    "AnnualCrop": 0.9043478260869565,
+    "Forest": 0.9915074309978769,
+    "HerbaceousVegetation": 0.8574821852731591,
+    "Highway": 0.8808864265927978,
+    "Industrial": 0.9945504087193461,
+    "Pasture": 0.9365079365079365,
+    "PermanentCrop": 0.8533333333333334,
+    "Residential": 0.9846491228070176,
+    "River": 0.8172323759791122,
+    "SeaLake": 0.9954648526077098
+  },
+  "preprocess_ms": 0.08804499993857462,
+  "inference_ms": 9.196734999932232,
+  "train_seconds": 128.7248927999999,
+  "model_mb": 2.11468,
+  "parameters": 167499,
+  "epochs": 10,
+  "best_loss_epoch": 6,
+  "run_id": "cnn-transfer-deep-E00-42"
+}

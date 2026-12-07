@@ -1,0 +1,129 @@
+{
+  "run_id": "cnn-transfer-deep-E12-without-gabor-42",
+  "samples": 4050,
+  "checkpoint_sha256": "a1d51a202f885b82b6767179002898b089d35023294a9ce31f3f108fa1679067",
+  "accuracy": 0.9585185185185185,
+  "macro_f1": 0.9541574901736016,
+  "recall_natural": 0.9603911980440097,
+  "recall_agricultural": 0.9159561510353228,
+  "recall_urbanised": 0.9847972972972973,
+  "classification_report": {
+    "Natural": {
+      "precision": 0.9651105651105651,
+      "recall": 0.9603911980440097,
+      "f1-score": 0.9627450980392157,
+      "support": 2045.0
+    },
+    "Agricultural": {
+      "precision": 0.9388264669163545,
+      "recall": 0.9159561510353228,
+      "f1-score": 0.9272503082614056,
+      "support": 821.0
+    },
+    "Urbanised": {
+      "precision": 0.9604612850082372,
+      "recall": 0.9847972972972973,
+      "f1-score": 0.9724770642201835,
+      "support": 1184.0
+    },
+    "accuracy": 0.9585185185185185,
+    "macro avg": {
+      "precision": 0.9547994390117189,
+      "recall": 0.9537148821255433,
+      "f1-score": 0.9541574901736016,
+      "support": 4050.0
+    },
+    "weighted avg": {
+      "precision": 0.9584231596146137,
+      "recall": 0.9585185185185185,
+      "f1-score": 0.9583948327430882,
+      "support": 4050.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      1964,
+      44,
+      37
+    ],
+    [
+      58,
+      752,
+      11
+    ],
+    [
+      13,
+      5,
+      1166
+    ]
+  ],
+  "original_class_accuracy": {
+    "AnnualCrop": 0.9612756264236902,
+    "Forest": 0.9865771812080537,
+    "HerbaceousVegetation": 0.9380733944954128,
+    "Highway": 0.9572192513368984,
+    "Industrial": 0.9947368421052631,
+    "Pasture": 0.9813432835820896,
+    "PermanentCrop": 0.8638743455497382,
+    "Residential": 1.0,
+    "River": 0.9,
+    "SeaLake": 0.9978902953586498
+  },
+  "majority": {
+    "accuracy": 0.5049382716049383,
+    "macro_f1": 0.2236806125239267,
+    "recall_natural": 1.0,
+    "recall_agricultural": 0.0,
+    "recall_urbanised": 0.0,
+    "classification_report": {
+      "Natural": {
+        "precision": 0.5049382716049383,
+        "recall": 1.0,
+        "f1-score": 0.6710418375717802,
+        "support": 2045.0
+      },
+      "Agricultural": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 821.0
+      },
+      "Urbanised": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1184.0
+      },
+      "accuracy": 0.5049382716049383,
+      "macro avg": {
+        "precision": 0.1683127572016461,
+        "recall": 0.3333333333333333,
+        "f1-score": 0.2236806125239267,
+        "support": 4050.0
+      },
+      "weighted avg": {
+        "precision": 0.2549626581313824,
+        "recall": 0.5049382716049383,
+        "f1-score": 0.3388347056380964,
+        "support": 4050.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        2045,
+        0,
+        0
+      ],
+      [
+        821,
+        0,
+        0
+      ],
+      [
+        1184,
+        0,
+        0
+      ]
+    ]
+  }
+}

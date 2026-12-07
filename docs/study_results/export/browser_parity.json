@@ -1,0 +1,68 @@
+{
+  "passed": true,
+  "checkpoint_sha256": "a1d51a202f885b82b6767179002898b089d35023294a9ce31f3f108fa1679067",
+  "map_tolerance": 0.00005,
+  "prediction_tolerance": 0.0001,
+  "selected": [
+    {
+      "id": "EuroSAT_RGB/SeaLake/SeaLake_127.jpg",
+      "map_error": 4.76837158203125e-7,
+      "prediction_error": 7.700873538851738e-7,
+      "same_class": true
+    },
+    {
+      "id": "EuroSAT_RGB/Residential/Residential_2973.jpg",
+      "map_error": 6.92903995513916e-7,
+      "prediction_error": 0.00003272294998168945,
+      "same_class": true
+    },
+    {
+      "id": "EuroSAT_RGB/SeaLake/SeaLake_2747.jpg",
+      "map_error": 6.556510925292969e-7,
+      "prediction_error": 0.000003516674041748047,
+      "same_class": true
+    },
+    {
+      "id": "EuroSAT_RGB/Residential/Residential_1418.jpg",
+      "map_error": 9.5367431640625e-7,
+      "prediction_error": 1.1920928955078125e-7,
+      "same_class": true
+    },
+    {
+      "id": "EuroSAT_RGB/PermanentCrop/PermanentCrop_575.jpg",
+      "map_error": 6.556510925292969e-7,
+      "prediction_error": 0.00008863210678100586,
+      "same_class": true
+    },
+    {
+      "id": "EuroSAT_RGB/AnnualCrop/AnnualCrop_232.jpg",
+      "map_error": 9.5367431640625e-7,
+      "prediction_error": 0.0000022649765014648438,
+      "same_class": true
+    }
+  ],
+  "all_filters": [
+    {
+      "id": "constant",
+      "map_error": 1.1920928955078125e-7
+    },
+    {
+      "id": "step",
+      "map_error": 9.5367431640625e-7
+    },
+    {
+      "id": "EuroSAT_RGB/SeaLake/SeaLake_127.jpg",
+      "map_error": 4.76837158203125e-7
+    },
+    {
+      "id": "EuroSAT_RGB/Residential/Residential_2973.jpg",
+      "map_error": 6.92903995513916e-7
+    },
+    {
+      "id": "EuroSAT_RGB/SeaLake/SeaLake_2747.jpg",
+      "map_error": 6.556510925292969e-7
+    }
+  ],
+  "browser": "140.0.7339.186",
+  "channel": "chromium"
+}

@@ -1,0 +1,103 @@
+{
+  "experiment": "E12-without-gabor",
+  "model": "CNN",
+  "architecture": "yolo",
+  "phase": "transfer",
+  "features": [
+    "exg",
+    "sobel",
+    "local_std",
+    "saturation",
+    "green_red",
+    "entropy"
+  ],
+  "seed": 42,
+  "training_examples": 18900,
+  "hypothesis": "yolo may learn complementary spatial representations. Check the same inputs against its RGB control. Removing a redundant filter preserves quality and lowers preprocessing cost.",
+  "batch_size": 64,
+  "max_epochs": 20,
+  "patience": 4,
+  "class_weight": [
+    0.6685059422750425,
+    1.6389177939646202,
+    1.1186079545454546
+  ],
+  "augmentation": false,
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "accuracy": 0.9466666666666667,
+  "macro_f1": 0.9409892520249624,
+  "recall_natural": 0.9596258000984736,
+  "recall_agricultural": 0.9041916167664671,
+  "recall_urbanised": 0.9543918918918919,
+  "classification_report": {
+    "Natural": {
+      "precision": 0.9488802336903602,
+      "recall": 0.9596258000984736,
+      "f1-score": 0.9542227662178703,
+      "support": 2031.0
+    },
+    "Agricultural": {
+      "precision": 0.9107358262967431,
+      "recall": 0.9041916167664671,
+      "f1-score": 0.9074519230769231,
+      "support": 835.0
+    },
+    "Urbanised": {
+      "precision": 0.9682947729220223,
+      "recall": 0.9543918918918919,
+      "f1-score": 0.9612930667800936,
+      "support": 1184.0
+    },
+    "accuracy": 0.9466666666666667,
+    "macro avg": {
+      "precision": 0.9426369443030418,
+      "recall": 0.9394031029189444,
+      "f1-score": 0.9409892520249624,
+      "support": 4050.0
+    },
+    "weighted avg": {
+      "precision": 0.94669164956113,
+      "recall": 0.9466666666666667,
+      "f1-score": 0.946646860500088,
+      "support": 4050.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      1949,
+      56,
+      26
+    ],
+    [
+      69,
+      755,
+      11
+    ],
+    [
+      36,
+      18,
+      1130
+    ]
+  ],
+  "original_class_accuracy": {
+    "AnnualCrop": 0.9108695652173913,
+    "Forest": 0.9978768577494692,
+    "HerbaceousVegetation": 0.8883610451306413,
+    "Highway": 0.8642659279778393,
+    "Industrial": 0.989100817438692,
+    "Pasture": 0.9809523809523809,
+    "PermanentCrop": 0.896,
+    "Residential": 0.9978070175438597,
+    "River": 0.9321148825065274,
+    "SeaLake": 0.9954648526077098
+  },
+  "preprocess_ms": 1.5351400000326976,
+  "inference_ms": 14.05699500010087,
+  "train_seconds": 160.50459070000034,
+  "model_mb": 1.800218,
+  "parameters": 138787,
+  "epochs": 14,
+  "best_loss_epoch": 10,
+  "run_id": "cnn-transfer-yolo-E12-without-gabor-42"
+}

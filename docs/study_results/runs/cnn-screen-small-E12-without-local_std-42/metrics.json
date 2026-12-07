@@ -1,0 +1,103 @@
+{
+  "experiment": "E12-without-local_std",
+  "model": "CNN",
+  "architecture": "small",
+  "phase": "screen",
+  "features": [
+    "exg",
+    "sobel",
+    "gabor",
+    "saturation",
+    "green_red",
+    "entropy"
+  ],
+  "seed": 42,
+  "training_examples": 18900,
+  "hypothesis": "Removing a redundant filter preserves quality and lowers preprocessing cost.",
+  "batch_size": 64,
+  "max_epochs": 20,
+  "patience": 4,
+  "class_weight": [
+    0.6685059422750425,
+    1.6389177939646202,
+    1.1186079545454546
+  ],
+  "augmentation": false,
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "accuracy": 0.931358024691358,
+  "macro_f1": 0.9250643144703804,
+  "recall_natural": 0.9231905465288035,
+  "recall_agricultural": 0.9317365269461078,
+  "recall_urbanised": 0.9451013513513513,
+  "classification_report": {
+    "Natural": {
+      "precision": 0.9645061728395061,
+      "recall": 0.9231905465288035,
+      "f1-score": 0.9433962264150944,
+      "support": 2031.0
+    },
+    "Agricultural": {
+      "precision": 0.8530701754385965,
+      "recall": 0.9317365269461078,
+      "f1-score": 0.8906697195191757,
+      "support": 835.0
+    },
+    "Urbanised": {
+      "precision": 0.9371859296482412,
+      "recall": 0.9451013513513513,
+      "f1-score": 0.9411269974768713,
+      "support": 1184.0
+    },
+    "accuracy": 0.931358024691358,
+    "macro avg": {
+      "precision": 0.9182540926421145,
+      "recall": 0.9333428082754208,
+      "f1-score": 0.9250643144703804,
+      "support": 4050.0
+    },
+    "weighted avg": {
+      "precision": 0.9335441417856253,
+      "recall": 0.931358024691358,
+      "f1-score": 0.9318620534963417,
+      "support": 4050.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      1875,
+      96,
+      60
+    ],
+    [
+      42,
+      778,
+      15
+    ],
+    [
+      27,
+      38,
+      1119
+    ]
+  ],
+  "original_class_accuracy": {
+    "AnnualCrop": 0.9478260869565217,
+    "Forest": 0.9978768577494692,
+    "HerbaceousVegetation": 0.850356294536817,
+    "Highway": 0.8282548476454293,
+    "Industrial": 0.9945504087193461,
+    "Pasture": 0.9079365079365079,
+    "PermanentCrop": 0.912,
+    "Residential": 0.9978070175438597,
+    "River": 0.8459530026109661,
+    "SeaLake": 0.9909297052154195
+  },
+  "preprocess_ms": 5.635195000013482,
+  "inference_ms": 9.171625000089989,
+  "train_seconds": 81.16720069999974,
+  "model_mb": 0.365969,
+  "parameters": 26627,
+  "epochs": 20,
+  "best_loss_epoch": 19,
+  "run_id": "cnn-screen-small-E12-without-local_std-42"
+}

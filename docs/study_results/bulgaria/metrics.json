@@ -1,0 +1,59 @@
+{
+  "samples": 24,
+  "label_manifest_sha256": "00eb58c57f18df989197933ea557464b93354dc50c63db6f28785bb624f6f005",
+  "accuracy": 0.75,
+  "macro_f1": 0.7218782249742001,
+  "recall_natural": 0.875,
+  "recall_agricultural": 0.375,
+  "recall_urbanised": 1.0,
+  "classification_report": {
+    "Natural": {
+      "precision": 0.7777777777777778,
+      "recall": 0.875,
+      "f1-score": 0.8235294117647058,
+      "support": 8.0
+    },
+    "Agricultural": {
+      "precision": 0.75,
+      "recall": 0.375,
+      "f1-score": 0.5,
+      "support": 8.0
+    },
+    "Urbanised": {
+      "precision": 0.7272727272727273,
+      "recall": 1.0,
+      "f1-score": 0.8421052631578947,
+      "support": 8.0
+    },
+    "accuracy": 0.75,
+    "macro avg": {
+      "precision": 0.7516835016835017,
+      "recall": 0.75,
+      "f1-score": 0.7218782249742001,
+      "support": 24.0
+    },
+    "weighted avg": {
+      "precision": 0.7516835016835017,
+      "recall": 0.75,
+      "f1-score": 0.7218782249742001,
+      "support": 24.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      7,
+      1,
+      0
+    ],
+    [
+      2,
+      3,
+      3
+    ],
+    [
+      0,
+      0,
+      8
+    ]
+  ]
+}

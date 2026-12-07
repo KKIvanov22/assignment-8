@@ -1,0 +1,92 @@
+{
+  "experiment": "GLCM",
+  "model": "SVM",
+  "phase": "screen",
+  "features": [],
+  "extra_descriptors": [
+    "GLCM"
+  ],
+  "seed": 42,
+  "training_examples": 6000,
+  "hypothesis": "Gray-level dependence separates coarse and smooth surfaces.",
+  "class_weight": {
+    "0": 0.6685059422750425,
+    "1": 1.6389177939646202,
+    "2": 1.1186079545454546
+  },
+  "kernel": "rbf",
+  "C": 1,
+  "gamma": "scale",
+  "accuracy": 0.84,
+  "macro_f1": 0.8306861327235624,
+  "recall_natural": 0.82767109798129,
+  "recall_agricultural": 0.8778443113772455,
+  "recall_urbanised": 0.8344594594594594,
+  "classification_report": {
+    "Natural": {
+      "precision": 0.9061994609164421,
+      "recall": 0.82767109798129,
+      "f1-score": 0.86515697375193,
+      "support": 2031.0
+    },
+    "Agricultural": {
+      "precision": 0.7075289575289575,
+      "recall": 0.8778443113772455,
+      "f1-score": 0.7835382148583645,
+      "support": 835.0
+    },
+    "Urbanised": {
+      "precision": 0.8524590163934426,
+      "recall": 0.8344594594594594,
+      "f1-score": 0.8433632095603927,
+      "support": 1184.0
+    },
+    "accuracy": 0.84,
+    "macro avg": {
+      "precision": 0.8220624782796141,
+      "recall": 0.8466582896059984,
+      "f1-score": 0.8306861327235624,
+      "support": 4050.0
+    },
+    "weighted avg": {
+      "precision": 0.849528212362422,
+      "recall": 0.84,
+      "f1-score": 0.841958089683064,
+      "support": 4050.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      1681,
+      201,
+      149
+    ],
+    [
+      80,
+      733,
+      22
+    ],
+    [
+      94,
+      102,
+      988
+    ]
+  ],
+  "original_class_accuracy": {
+    "AnnualCrop": 0.9347826086956522,
+    "Forest": 0.9978768577494692,
+    "HerbaceousVegetation": 0.5700712589073634,
+    "Highway": 0.48753462603878117,
+    "Industrial": 0.9918256130790191,
+    "Pasture": 0.926984126984127,
+    "PermanentCrop": 0.808,
+    "Residential": 0.9824561403508771,
+    "River": 0.639686684073107,
+    "SeaLake": 0.9841269841269841
+  },
+  "preprocess_ms": 0.5254650000324546,
+  "inference_ms": 0.8426700000882192,
+  "train_seconds": 0.6284224999999424,
+  "model_mb": 0.660284,
+  "parameters": null
+}

@@ -1,0 +1,92 @@
+{
+  "experiment": "E06",
+  "model": "SVM",
+  "phase": "screen",
+  "features": [
+    "green_red"
+  ],
+  "extra_descriptors": [],
+  "seed": 42,
+  "training_examples": 6000,
+  "hypothesis": "Relative green emphasis improves vegetation separation across brightness.",
+  "class_weight": {
+    "0": 0.6685059422750425,
+    "1": 1.6389177939646202,
+    "2": 1.1186079545454546
+  },
+  "kernel": "rbf",
+  "C": 1,
+  "gamma": "scale",
+  "accuracy": 0.8395061728395061,
+  "macro_f1": 0.8297952456326186,
+  "recall_natural": 0.8207779419005417,
+  "recall_agricultural": 0.8682634730538922,
+  "recall_urbanised": 0.8513513513513513,
+  "classification_report": {
+    "Natural": {
+      "precision": 0.9235457063711912,
+      "recall": 0.8207779419005417,
+      "f1-score": 0.8691345151199166,
+      "support": 2031.0
+    },
+    "Agricultural": {
+      "precision": 0.7257257257257257,
+      "recall": 0.8682634730538922,
+      "f1-score": 0.7906215921483097,
+      "support": 835.0
+    },
+    "Urbanised": {
+      "precision": 0.8089887640449438,
+      "recall": 0.8513513513513513,
+      "f1-score": 0.8296296296296296,
+      "support": 1184.0
+    },
+    "accuracy": 0.8395061728395061,
+    "macro avg": {
+      "precision": 0.8194200653806202,
+      "recall": 0.8467975887685951,
+      "f1-score": 0.8297952456326186,
+      "support": 4050.0
+    },
+    "weighted avg": {
+      "precision": 0.8492703721605146,
+      "recall": 0.8395061728395061,
+      "f1-score": 0.841398200279968,
+      "support": 4050.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      1667,
+      171,
+      193
+    ],
+    [
+      65,
+      725,
+      45
+    ],
+    [
+      73,
+      103,
+      1008
+    ]
+  ],
+  "original_class_accuracy": {
+    "AnnualCrop": 0.9152173913043479,
+    "Forest": 1.0,
+    "HerbaceousVegetation": 0.5866983372921615,
+    "Highway": 0.6204986149584487,
+    "Industrial": 0.9918256130790191,
+    "Pasture": 0.9015873015873016,
+    "PermanentCrop": 0.8106666666666666,
+    "Residential": 0.9210526315789473,
+    "River": 0.5953002610966057,
+    "SeaLake": 0.9909297052154195
+  },
+  "preprocess_ms": 0.43949500000053376,
+  "inference_ms": 0.7669949999808523,
+  "train_seconds": 0.7172563999997692,
+  "model_mb": 0.645687,
+  "parameters": null
+}

@@ -1,0 +1,98 @@
+{
+  "experiment": "E01",
+  "model": "CNN",
+  "architecture": "small",
+  "phase": "screen",
+  "features": [
+    "exg"
+  ],
+  "seed": 42,
+  "training_examples": 18900,
+  "hypothesis": "Excess Green improves vegetation-rich tiles and separates built surfaces.",
+  "batch_size": 64,
+  "max_epochs": 20,
+  "patience": 4,
+  "class_weight": [
+    0.6685059422750425,
+    1.6389177939646202,
+    1.1186079545454546
+  ],
+  "augmentation": false,
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "accuracy": 0.8837037037037037,
+  "macro_f1": 0.8747662612478084,
+  "recall_natural": 0.8764155588380108,
+  "recall_agricultural": 0.8407185628742515,
+  "recall_urbanised": 0.9265202702702703,
+  "classification_report": {
+    "Natural": {
+      "precision": 0.9270833333333334,
+      "recall": 0.8764155588380108,
+      "f1-score": 0.9010377119716527,
+      "support": 2031.0
+    },
+    "Agricultural": {
+      "precision": 0.8229777256740914,
+      "recall": 0.8407185628742515,
+      "f1-score": 0.8317535545023697,
+      "support": 835.0
+    },
+    "Urbanised": {
+      "precision": 0.8590446358653093,
+      "recall": 0.9265202702702703,
+      "f1-score": 0.8915075172694027,
+      "support": 1184.0
+    },
+    "accuracy": 0.8837037037037037,
+    "macro avg": {
+      "precision": 0.8697018982909114,
+      "recall": 0.8812181306608441,
+      "f1-score": 0.8747662612478084,
+      "support": 4050.0
+    },
+    "weighted avg": {
+      "precision": 0.8857287653833069,
+      "recall": 0.8837037037037037,
+      "f1-score": 0.8839670892520687,
+      "support": 4050.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      1780,
+      104,
+      147
+    ],
+    [
+      100,
+      702,
+      33
+    ],
+    [
+      40,
+      47,
+      1097
+    ]
+  ],
+  "original_class_accuracy": {
+    "AnnualCrop": 0.9152173913043479,
+    "Forest": 0.9957537154989384,
+    "HerbaceousVegetation": 0.8242280285035629,
+    "Highway": 0.775623268698061,
+    "Industrial": 0.997275204359673,
+    "Pasture": 0.8698412698412699,
+    "PermanentCrop": 0.7493333333333333,
+    "Residential": 0.9890350877192983,
+    "River": 0.660574412532637,
+    "SeaLake": 0.9909297052154195
+  },
+  "preprocess_ms": 0.1882199999954537,
+  "inference_ms": 3.8823199999797,
+  "train_seconds": 129.18559359999972,
+  "model_mb": 0.357329,
+  "parameters": 25907,
+  "epochs": 20,
+  "best_loss_epoch": 18,
+  "run_id": "cnn-screen-small-E01-42"
+}

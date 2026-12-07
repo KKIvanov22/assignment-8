@@ -1,0 +1,98 @@
+{
+  "experiment": "E03",
+  "model": "CNN",
+  "architecture": "small",
+  "phase": "screen",
+  "features": [
+    "local_std"
+  ],
+  "seed": 42,
+  "training_examples": 18900,
+  "hypothesis": "Local variance separates smooth water and dense built texture.",
+  "batch_size": 64,
+  "max_epochs": 20,
+  "patience": 4,
+  "class_weight": [
+    0.6685059422750425,
+    1.6389177939646202,
+    1.1186079545454546
+  ],
+  "augmentation": false,
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "accuracy": 0.8824691358024691,
+  "macro_f1": 0.8752928667574883,
+  "recall_natural": 0.8744460856720827,
+  "recall_agricultural": 0.9353293413173652,
+  "recall_urbanised": 0.8589527027027027,
+  "classification_report": {
+    "Natural": {
+      "precision": 0.9298429319371728,
+      "recall": 0.8744460856720827,
+      "f1-score": 0.9012940877949759,
+      "support": 2031.0
+    },
+    "Agricultural": {
+      "precision": 0.7626953125,
+      "recall": 0.9353293413173652,
+      "f1-score": 0.8402366863905325,
+      "support": 835.0
+    },
+    "Urbanised": {
+      "precision": 0.9112903225806451,
+      "recall": 0.8589527027027027,
+      "f1-score": 0.8843478260869565,
+      "support": 1184.0
+    },
+    "accuracy": 0.8824691358024691,
+    "macro avg": {
+      "precision": 0.867942855672606,
+      "recall": 0.8895760432307168,
+      "f1-score": 0.8752928667574883,
+      "support": 4050.0
+    },
+    "weighted avg": {
+      "precision": 0.8899578574413288,
+      "recall": 0.8824691358024691,
+      "f1-score": 0.8837515435888018,
+      "support": 4050.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      1776,
+      172,
+      83
+    ],
+    [
+      38,
+      781,
+      16
+    ],
+    [
+      96,
+      71,
+      1017
+    ]
+  ],
+  "original_class_accuracy": {
+    "AnnualCrop": 0.9282608695652174,
+    "Forest": 1.0,
+    "HerbaceousVegetation": 0.6745843230403801,
+    "Highway": 0.5872576177285319,
+    "Industrial": 0.9754768392370572,
+    "Pasture": 0.8952380952380953,
+    "PermanentCrop": 0.944,
+    "Residential": 0.9802631578947368,
+    "River": 0.7885117493472585,
+    "SeaLake": 0.9909297052154195
+  },
+  "preprocess_ms": 0.28837999993811536,
+  "inference_ms": 4.646364999916841,
+  "train_seconds": 115.30644229999962,
+  "model_mb": 0.357329,
+  "parameters": 25907,
+  "epochs": 20,
+  "best_loss_epoch": 20,
+  "run_id": "cnn-screen-small-E03-42"
+}

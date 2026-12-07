@@ -1,0 +1,21 @@
+{
+  "run_id": "cnn-transfer-deep-E12-without-gabor-42",
+  "features": [
+    "exg",
+    "sobel",
+    "local_std",
+    "saturation",
+    "green_red",
+    "entropy"
+  ],
+  "architecture": "deep",
+  "seed": 42,
+  "validation_macro_f1": 0.9583984448863733,
+  "eligible": [
+    "cnn-transfer-deep-E00-42",
+    "cnn-transfer-deep-E12-without-gabor-42",
+    "cnn-transfer-yolo-E00-42",
+    "cnn-transfer-yolo-E12-without-gabor-42"
+  ],
+  "checkpoint_sha256": "a1d51a202f885b82b6767179002898b089d35023294a9ce31f3f108fa1679067"
+}

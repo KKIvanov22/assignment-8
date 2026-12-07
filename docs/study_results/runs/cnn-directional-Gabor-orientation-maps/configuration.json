@@ -1,0 +1,21 @@
+{
+  "experiment": "Gabor-orientation-maps",
+  "model": "CNN",
+  "architecture": "small",
+  "phase": "directional",
+  "features": [
+    "Gabor-orientation-maps"
+  ],
+  "seed": 42,
+  "training_examples": 18900,
+  "hypothesis": "Retaining the mean quadrature map for each orientation may preserve useful direction.",
+  "batch_size": 64,
+  "patience": 4,
+  "max_epochs": 20,
+  "class_weight": [
+    0.6685059422750425,
+    1.6389177939646202,
+    1.1186079545454546
+  ],
+  "augmentation": false
+}

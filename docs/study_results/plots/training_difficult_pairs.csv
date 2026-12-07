@@ -1,0 +1,4 @@
+class_a,class_b,tile_a,tile_b,standardized_distance
+Pasture,AnnualCrop,EuroSAT_RGB/Pasture/Pasture_782.jpg,EuroSAT_RGB/AnnualCrop/AnnualCrop_821.jpg,0.057153228840426167
+River,Highway,EuroSAT_RGB/River/River_143.jpg,EuroSAT_RGB/Highway/Highway_923.jpg,0.031233917565337107
+Forest,PermanentCrop,EuroSAT_RGB/Forest/Forest_27.jpg,EuroSAT_RGB/PermanentCrop/PermanentCrop_1789.jpg,0.2141816392500389

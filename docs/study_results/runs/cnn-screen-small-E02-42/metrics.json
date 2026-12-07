@@ -1,0 +1,98 @@
+{
+  "experiment": "E02",
+  "model": "CNN",
+  "architecture": "small",
+  "phase": "screen",
+  "features": [
+    "sobel"
+  ],
+  "seed": 42,
+  "training_examples": 18900,
+  "hypothesis": "Edges improve identification of built structures and field boundaries.",
+  "batch_size": 64,
+  "max_epochs": 20,
+  "patience": 4,
+  "class_weight": [
+    0.6685059422750425,
+    1.6389177939646202,
+    1.1186079545454546
+  ],
+  "augmentation": false,
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "accuracy": 0.8888888888888888,
+  "macro_f1": 0.8822437339165073,
+  "recall_natural": 0.8675529295913343,
+  "recall_agricultural": 0.9053892215568863,
+  "recall_urbanised": 0.9138513513513513,
+  "classification_report": {
+    "Natural": {
+      "precision": 0.9412393162393162,
+      "recall": 0.8675529295913343,
+      "f1-score": 0.902895208813733,
+      "support": 2031.0
+    },
+    "Agricultural": {
+      "precision": 0.7924528301886793,
+      "recall": 0.9053892215568863,
+      "f1-score": 0.8451648965902739,
+      "support": 835.0
+    },
+    "Urbanised": {
+      "precision": 0.8839869281045751,
+      "recall": 0.9138513513513513,
+      "f1-score": 0.8986710963455149,
+      "support": 1184.0
+    },
+    "accuracy": 0.8888888888888888,
+    "macro avg": {
+      "precision": 0.8725596915108569,
+      "recall": 0.8955978341665239,
+      "f1-score": 0.8822437339165073,
+      "support": 4050.0
+    },
+    "weighted avg": {
+      "precision": 0.8938260956457816,
+      "recall": 0.8888888888888888,
+      "f1-score": 0.8897578853892988,
+      "support": 4050.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      1762,
+      166,
+      103
+    ],
+    [
+      40,
+      756,
+      39
+    ],
+    [
+      70,
+      32,
+      1082
+    ]
+  ],
+  "original_class_accuracy": {
+    "AnnualCrop": 0.908695652173913,
+    "Forest": 1.0,
+    "HerbaceousVegetation": 0.6959619952494062,
+    "Highway": 0.739612188365651,
+    "Industrial": 0.9863760217983651,
+    "Pasture": 0.873015873015873,
+    "PermanentCrop": 0.9013333333333333,
+    "Residential": 0.993421052631579,
+    "River": 0.7467362924281984,
+    "SeaLake": 0.9909297052154195
+  },
+  "preprocess_ms": 0.2526300000226911,
+  "inference_ms": 5.531500000051892,
+  "train_seconds": 145.40500199999997,
+  "model_mb": 0.357329,
+  "parameters": 25907,
+  "epochs": 20,
+  "best_loss_epoch": 17,
+  "run_id": "cnn-screen-small-E02-42"
+}
